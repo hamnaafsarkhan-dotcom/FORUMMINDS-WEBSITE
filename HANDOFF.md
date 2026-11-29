@@ -738,7 +738,9 @@ before going live). It is not linked from any page.
   into `assets/img/programmes/` and add an `image` line to its block in `data/programmes.js`.
 - Other programmes still show "On request" and "Industry Expert"; replace when real prices and
   trainer details are available.
-- **Two programmes have passed and still show their old dates:** Financial Modelling with Excel,
-  Power BI & AI (16–17 Nov 2026) and Advanced Budgeting and Forecasting (18–19 Nov 2026).
-  Hamna to give new dates or say to remove them.
+- ~~Two programmes had passed~~ — rescheduled the same day at Hamna's request (Mon–Tue, avoiding
+  Ramadan, expected 8 Feb – 9 Mar 2027, and the Eid Al Fitr break, expected 9–12 Mar 2027):
+  Financial Modelling with Excel, Power BI & AI → **29–30 Mar 2027**; Advanced Budgeting and
+  Forecasting → **12–13 Apr 2027**. Islamic holiday dates are moon-sighting projections; recheck
+  when the UAE confirms them.
 
