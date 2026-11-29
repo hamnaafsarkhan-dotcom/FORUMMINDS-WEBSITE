@@ -2,6 +2,12 @@
 
 Read `HANDOFF.md` for the full technical notes. These are the owner's standing preferences.
 
+This project is for website editing only. Social media content (LinkedIn posts, reels, brand voice, the content skills) lives in a separate Claude Code project; don't mix the two.
+
+## Going live
+- Make changes on a working branch, show a preview, and push to `main` only when the owner says "go live". Pushing to `main` publishes forumminds.com through Netlify within a minute or two.
+- The live site can't be fetched from Claude's tools (its SSL certificate doesn't cover the main address), so ask the owner to check changes on their own device.
+
 ## Working with the owner (Hamna)
 - The owner is learning web design: explain changes simply, step by step.
 - Get the files from this GitHub repository (hamnaafsarkhan-dotcom/forumminds-website). Don't ask the owner to zip and attach the website folder: the local folder can be over 30 MB, and the repository already has everything (about 3 MB).
