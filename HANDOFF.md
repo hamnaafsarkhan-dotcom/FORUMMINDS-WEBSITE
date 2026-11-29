@@ -4,7 +4,7 @@ Static marketing site for **ForumMinds**, a corporate training provider headquar
 
 Build started 2026-07-29. Plain HTML/CSS/JS, **no build step, no npm, no framework**. Every file is edited and opened directly.
 
-**A git repository now exists** (initialized 2026-08-04, local only, nothing pushed anywhere). The first commit, `89aff97`, is the site exactly as it stood at the pre-launch audit, *before* any of the audit fixes — so every deleted file is recoverable with `git checkout 89aff97 -- <path>`, including the 40MB of photography removed in §6.
+**Git and deployment (updated 2026-11-29).** The repository is on GitHub at `hamnaafsarkhan-dotcom/FORUMMINDS-WEBSITE` (renamed from lower case; the old URL still redirects). **Pushing to `main` publishes the live site**: Netlify deploys `main` automatically within a minute or two. Do work on a separate branch and only push to `main` after Hamna says "go live". The Claude GitHub App is installed on the repo, so Claude sessions can push. The first commit, `89aff97`, is the site exactly as it stood at the pre-launch audit, *before* any of the audit fixes — so every deleted file is recoverable with `git checkout 89aff97 -- <path>`, including the 40MB of photography removed in §6.
 
 ---
 
@@ -132,7 +132,7 @@ logos/                              Client/partner logos for the logo wall (ADNO
 
 ## 3. Completed work
 
-- All 27 real pages built and cross-linked: home, about, contact, programmes listing, register, training schedule, training-formats, 10 category pages, 9 programme detail pages.
+- All 29 real pages built and cross-linked: home, about, contact, programmes listing, register, training schedule, training-formats, 10 category pages, 11 programme detail pages (count as of 2026-11-29, see §12).
 - `data/programmes.js` fully populated with 9 real programmes (titles, dates, categories, formats, levels, summaries) taken from forumminds.com, with one (`ai-ready-critical-thinking`) intentionally left undated pending a real schedule.
 - Home page, category pages, and the training schedule all render dynamically from `data/programmes.js` — confirmed no page hardcodes programme data that would drift out of sync.
 - **Training schedule page built (2026-08-01)** and the nav item renamed from "Calendar" to "Training Schedule" across every page — see §8.
@@ -698,3 +698,47 @@ copy at `89aff97:images/next to hero.jpg` is the same 612×408 file, so it canno
 re-exporting. The first use hides the upscale behind a 2px blur; the second has no blur and is
 the exposed one. A 2000px+ replacement lets the blur drop to 0 and closes the last Colour &
 imagery item. Drop a file in at the same path — no code change needed.
+
+---
+
+## 12. Programme updates (2026-11-29)
+
+Done in a Claude Code cloud session, approved step by step by Hamna, and pushed live to `main`
+(commit `5ca81fe`).
+
+**New programme: Executive Support Reimagined Through AI** (`executive-support-ai`)
+- Page: `programme-executive-support-ai.html`, copied from the Elite EA page and rewritten from
+  Hamna's brochure (event code FM-EA-2201). Also added to `sitemap.xml`.
+- 1–2 Feb 2027, live online, 9:00 AM to 3:30 PM UAE time. Categories: Administration + AI.
+- **Fee shows USD 995 per delegate** (with `feeAmount`/`feeCurrency`, so the page's structured
+  data states the price). This is now the second priced programme after financial-modelling-ai.
+- **Level: "Administrative"** — Hamna's choice. It is the only programme not using
+  Intermediate/Advanced; nothing filters on level, so it displays as written.
+- **Trainer deliberately hidden.** The brochure names the real trainer, but Hamna asked for the
+  name, photo and bio to stay off the site. `trainer` is "Industry Expert" and the page uses the
+  generic facilitator block. Do not add the trainer's details unless Hamna asks.
+- No photo yet (no `image` field). Hamna chose the themed navy panel over a stock photo.
+
+**Schedule change: programmes without a photo get the striped navy plate**
+- `assets/js/training-schedule.js`: `.ts-feature__media` now gets `is-empty` when a programme has
+  no `image`, so it shows the same diagonal-stripe navy plate the broken-image fallback uses,
+  instead of a flat gradient. Applies to any future programme without a photo.
+
+**Rescheduled: The Elite Executive Assistant** moved from 10–11 Nov 2026 (already past) to
+**18–19 Jan 2027**. Venue unchanged (Dubai, proposed).
+
+**Added `CLAUDE.md`** at the repo root: Hamna's standing preferences for Claude (explain simply,
+use this repo rather than asking for a zipped folder, never invent programme facts, preview
+before going live). It is not linked from any page.
+
+### Open items for Hamna
+- Confirm on a real device that forumminds.com shows the changes; the cloud session could not
+  reach the site to check (its SSL certificate does not cover the main address — still unfixed).
+- A photo for Executive Support Reimagined Through AI, if wanted later: drop a landscape image
+  into `assets/img/programmes/` and add an `image` line to its block in `data/programmes.js`.
+- Other programmes still show "On request" and "Industry Expert"; replace when real prices and
+  trainer details are available.
+- **Two programmes have passed and still show their old dates:** Financial Modelling with Excel,
+  Power BI & AI (16–17 Nov 2026) and Advanced Budgeting and Forecasting (18–19 Nov 2026).
+  Hamna to give new dates or say to remove them.
+
