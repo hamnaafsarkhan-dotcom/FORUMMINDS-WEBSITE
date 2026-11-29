@@ -314,6 +314,26 @@ const PROGRAMMES = [
     image: "assets/img/programmes/financial-modelling-ai.jpg",
     url: "programme-financial-modelling-ai.html",
     summary: "Build integrated, auditable financial models in Excel, then extend them into Power BI dashboards and AI-assisted forecasting — with the judgement to know which tool each job actually needs."
+  },
+  {
+    /* Facts from the owner's brochure (Nov 2026, event code FM-EA-2201).
+       The owner asked for the trainer's name and photo to stay off the site,
+       so "trainer" stays "Industry Expert". The brochure lists USD 995 per
+       delegate; "fee" stays "On request" until the owner says to publish it. */
+    slug: "executive-support-ai",
+    title: "Executive Support Reimagined Through AI",
+    category: ["office-admin", "ai"],
+    startDate: "2027-02-01",
+    endDate: "2027-02-02",
+    days: 2,
+    format: "online",
+    venue: "Live Online",
+    level: "All levels",
+    fee: "On request",
+    trainer: "Industry Expert",
+    country: "Online",
+    url: "programme-executive-support-ai.html",
+    summary: "A practical masterclass for EAs and PAs: strengthen the core skills of executive support and use AI with sound judgement to streamline daily work and create time for higher-value contribution."
   }
 ];
 
