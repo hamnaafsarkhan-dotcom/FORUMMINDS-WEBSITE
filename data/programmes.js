@@ -29,8 +29,8 @@
    ---------------------------------------------------------------------------
    - "venue"  : city venues below are proposed, not confirmed. Only the
                 "Live Online" entries are certain.
-   - "fee"    : "On request" on every programme except financial-modelling-ai,
-                which carries a real price. "On request" routes buyers to the
+   - "fee"    : "On request" on every programme except financial-modelling-ai
+                and executive-support-ai, which carry a real price. "On request" routes buyers to the
                 enquiry form. When you set a real figure, also set the
                 "feeAmount"/"feeCurrency" pair so the page's structured data
                 can state the price (see that programme for the pattern).
@@ -242,8 +242,8 @@ const PROGRAMMES = [
     slug: "elite-executive-assistant",
     title: "The Elite Executive Assistant: From Support to Strategic Partner",
     category: ["office-admin"],
-    startDate: "2026-11-10",
-    endDate: "2026-11-11",
+    startDate: "2027-01-18",
+    endDate: "2027-01-19",
     days: 2,
     format: "onsite",
     venue: "Dubai, UAE",
@@ -318,8 +318,9 @@ const PROGRAMMES = [
   {
     /* Facts from the owner's brochure (Nov 2026, event code FM-EA-2201).
        The owner asked for the trainer's name and photo to stay off the site,
-       so "trainer" stays "Industry Expert". The brochure lists USD 995 per
-       delegate; "fee" stays "On request" until the owner says to publish it. */
+       so "trainer" stays "Industry Expert". Fee from the brochure, approved
+       for the site by the owner (29 Nov 2026). No photo yet: the schedule
+       shows its navy plate instead. */
     slug: "executive-support-ai",
     title: "Executive Support Reimagined Through AI",
     category: ["office-admin", "ai"],
@@ -328,8 +329,10 @@ const PROGRAMMES = [
     days: 2,
     format: "online",
     venue: "Live Online",
-    level: "All levels",
-    fee: "On request",
+    level: "Administrative",
+    fee: "USD 995 per delegate",
+    feeAmount: 995,
+    feeCurrency: "USD",
     trainer: "Industry Expert",
     country: "Online",
     url: "programme-executive-support-ai.html",

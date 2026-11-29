@@ -379,7 +379,9 @@
     }
 
     return '' +
-      '<div class="ts-feature__media">' +
+      /* No photo yet: start on the striped navy plate the broken-image
+         fallback uses, so a programme without a picture still looks finished. */
+      '<div class="ts-feature__media' + (p.image ? '' : ' is-empty') + '">' +
         (p.image
           ? '<img src="' + FM.esc(p.image) + '" alt="" decoding="async" loading="lazy" ' +
             'onerror="this.closest(\'.ts-feature__media\').classList.add(\'is-empty\');this.remove();">'
