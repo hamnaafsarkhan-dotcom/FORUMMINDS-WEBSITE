@@ -22,7 +22,13 @@
    7. Set "image" to a landscape photo in assets/img/programmes/. If you leave
       it out, the schedule page falls back to a generated navy plate rather
       than a broken image, so it is safe to omit until you have a picture.
-   That's it — the new programme appears everywhere automatically.
+   8. Run  node tools/prerender.js  from the website folder. It writes the
+      programme lists into programmes.html, the category pages and each
+      programme page's "related" list as plain HTML, so Google and AI search
+      tools (which may not run JavaScript) can see and follow them.
+      Skipping it doesn't break anything for visitors, but those plain-HTML
+      lists stay out of date until it is run.
+   That's it — the new programme appears everywhere.
 
    ---------------------------------------------------------------------------
    FIELDS TO CONFIRM BEFORE GOING LIVE

@@ -18,4 +18,6 @@ This project is for website editing only. Social media content (LinkedIn posts, 
 ## Content rules
 - Programme facts (title, dates, trainer, price) come only from the owner or the live site. Never invent trainers, numbers or testimonials; mark anything missing "to be confirmed".
 - To add a programme, follow the steps at the top of `data/programmes.js`.
+- After ANY change to `data/programmes.js`, run `node tools/prerender.js` and commit what it changes (it writes the programme lists into the HTML for search engines). See HANDOFF §13.
+- SEO: canonical tags, og:url, sitemap.xml and Course data use the short addresses (`https://forumminds.com/about`, no `.html`). Keep new pages the same. Page `<title>`s are written for search; don't let scripts overwrite them.
 - Show a preview before anything goes live. The owner approves each step.

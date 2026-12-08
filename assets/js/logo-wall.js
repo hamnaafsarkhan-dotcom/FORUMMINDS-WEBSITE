@@ -105,7 +105,7 @@
     { n: 350, suffix: "+", label: "Corporate Clients" },
     { n: 48,  suffix: "",  label: "Countries Served" },
     { n: 150, suffix: "+", label: "Expert Trainers" },
-    { n: 95,  suffix: "%", label: "Client Satisfaction" }
+    { n: 10,  suffix: "+", label: "Years of Experience" }
   ];
 
   function esc(s) {

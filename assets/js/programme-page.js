@@ -131,13 +131,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     Page title and description already exist in the HTML. Only the document
-     title gets the dates appended, so a browser tab or a shared link carries
-     the schedule with it.
+     Page title: deliberately NOT changed here any more (SEO pass, Dec 2026).
+     This used to replace the <title> with "programme name — dates —
+     ForumMinds". Google indexes the title after JavaScript runs, so that
+     replacement hid the search-focused <title> written in the HTML (e.g.
+     "Executive Assistant Training Course, Dubai — ForumMinds") behind a long
+     programme name. Dates are still on the page and in the Course data below.
      ------------------------------------------------------------------------ */
-  if (p.startDate) {
-    document.title = p.title + " — " + FM.dateRange(p) + " — ForumMinds";
-  }
 
   /* ------------------------------------------------------------------------
      Course structured data
@@ -157,7 +157,10 @@
     "@type": "Course",
     "name": p.title,
     "description": p.summary,
-    "url": "https://forumminds.com/" + (p.url || "register.html"),
+    /* The short address (no ".html"), to match the page's canonical tag and
+       sitemap.xml. Netlify serves every page at both forms; Google should only
+       ever be told about one. */
+    "url": "https://forumminds.com/" + (p.url || "register.html").replace(/\.html$/, ""),
     "provider": {
       "@type": "Organization",
       "name": "ForumMinds",
@@ -179,7 +182,7 @@
       "price": p.feeAmount,
       "priceCurrency": p.feeCurrency,
       "category": "Paid",
-      "url": "https://forumminds.com/register.html?programme=" +
+      "url": "https://forumminds.com/register?programme=" +
              encodeURIComponent(p.slug)
     };
   }

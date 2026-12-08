@@ -744,3 +744,18 @@ before going live). It is not linked from any page.
   Forecasting → **12–13 Apr 2027**. Islamic holiday dates are moon-sighting projections; recheck
   when the UAE confirms them.
 
+
+---
+
+## 13. SEO pass (2026-12-08)
+
+From an SEO audit of the live site (done in the owner's separate "seo skills" Claude project). Four changes:
+
+1. **Programme links are now plain HTML, not only JavaScript.** Before this, no page had a crawlable link to any programme page: every list was drawn by script. Google usually finds such links after rendering, slowly; AI crawlers (ChatGPT, Perplexity, Claude) don't run JavaScript and saw no programmes at all. `tools/prerender.js` (Node only, no packages) loads `data/programmes.js` and the real `FMDocket` renderer from `site.js`, and writes the rows into `#results` (programmes.html + 10 category pages) and `#related` (every programme page), between `<!-- prerender:start … -->` and `<!-- prerender:end -->` markers. In the browser the scripts redraw the same rows and the filters work as before. **Run `node tools/prerender.js` after every change to `programmes.js`.** It is idempotent (a second run reports "already up to date"). It refuses to overwrite a `#results`/`#related` that has hand-written content.
+2. **One address per page.** Netlify's Pretty URLs rewrites links to `/about` on deploy, while the canonical tags, og:url, sitemap and Course JSON-LD all said `/about.html`, so Google saw two addresses with mixed signals. Canonicals, og:url, sitemap `<loc>`s and the Course `url`/`offers.url` (programme-page.js) now use the short form. Source links stay `.html` (they still work from `file://`, and Netlify rewrites them). No `.html` to short-URL redirect was added: the canonical tag is enough, and a forced redirect risks a loop with Pretty URLs.
+3. **Titles and headings written for search.** All 26 indexable pages except home and register got titles with the search term plus place or format (e.g. "Executive Assistant Training Course, Dubai — ForumMinds"), 45–63 characters, mirrored into og:title/twitter:title. `programme-page.js` no longer replaces `document.title` with "name — dates — ForumMinds": Google indexes the post-JavaScript title, so the replacement was hiding the written one. H1s changed from slogans on programmes, contact, training-formats, about and training-schedule. The home H1 ("Building Future-Ready Teams.") was kept as the brand line.
+4. **Company figures made consistent** (owner: "keep it 10 years, make the info matching"). Everywhere now: 10+ years, 2,500+ professionals trained, 350+ corporate clients, 48 countries, 150+ expert trainers. Removed "20+ years", "500+ programmes in catalogue" (the catalogue lists 11), "10+ training locations" and "95% client satisfaction" (no source). Edited in index.html and about.html stat strips, about.html meta descriptions, and `logo-wall.js` STATS.
+
+Also: removed the duplicate `programmes-render.js` tag on category-leadership.html; sitemap `lastmod` set to 2026-12-08.
+
+Not done here (open SEO items): dates, enrolment panel and Course JSON-LD on programme pages are still injected by script (could be prerendered the same way); the home stat counters reset to 0 until scrolled into view; trainer details ("Industry Expert"); fuller category pages; whether every client logo on the logo wall is a confirmed client.
