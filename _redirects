@@ -1,0 +1,43 @@
+# ForumMinds — Netlify redirects
+#
+# Old WordPress (Tutor LMS) addresses that Google still lists, sent to the
+# page that replaced them. Added 2026-12-08 from Search Console data and a
+# site: search. 301 = moved permanently, so Google transfers the old page's
+# standing to the new one and drops the old address.
+#
+# Netlify reads this file from the site root on every deploy. Rules are
+# checked top to bottom and the first match wins, so specific addresses go
+# above the catch-alls. A trailing slash on the old address is optional;
+# query strings (e.g. ?tutor-course-filter-category=53) are ignored for
+# matching.
+
+# Registration
+/student-registration     /register              301
+/instructor-registration  /contact               301
+
+# Old course pages whose demo-theme slugs actually held real programmes
+# (confirmed by the titles Google shows for them)
+/courses/wordpress-for-beginners-master-wordpress-quickly        /programme-advanced-budgeting     301
+/courses/nutrition-masterclass-build-your-perfect-diet-meal-plan-2  /programme-cultural-intelligence  301
+
+# Any other old course page, and the old course list
+/courses/*                /programmes            301
+/courses                  /programmes            301
+
+# Old course categories -> the matching category page
+/course-category/ai/*                      /category-ai                      301
+/course-category/contract-management/*     /category-contract-management     301
+/course-category/engineering-tech/*        /category-engineering-tech        301
+/course-category/esg/*                     /category-esg                     301
+/course-category/financial-management/*    /category-financial-management    301
+/course-category/hr/*                      /category-hr                      301
+/course-category/leadership/*              /category-leadership              301
+/course-category/office-administration/*   /category-office-administration   301
+/course-category/oil-gas/*                 /category-oil-gas                 301
+/course-category/supply-chain/*            /category-supply-chain            301
+/course-category/*                         /programmes                       301
+
+# Common WordPress pages
+/about-us                 /about                 301
+/contact-us               /contact               301
+/dashboard                /                      301

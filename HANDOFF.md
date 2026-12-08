@@ -759,3 +759,5 @@ From an SEO audit of the live site (done in the owner's separate "seo skills" Cl
 Also: removed the duplicate `programmes-render.js` tag on category-leadership.html; sitemap `lastmod` set to 2026-12-08.
 
 Not done here (open SEO items): dates, enrolment panel and Course JSON-LD on programme pages are still injected by script (could be prerendered the same way); the home stat counters reset to 0 until scrolled into view; trainer details ("Industry Expert"); fuller category pages; whether every client logo on the logo wall is a confirmed client.
+
+**Redirects (2026-12-08).** `_redirects` at the root sends old WordPress addresses Google still listed (`/student-registration`, `/courses/*`, `/course-category/*`) to their replacements with 301s. Two old demo-theme slugs held real programmes: `/courses/wordpress-for-beginners-master-wordpress-quickly` was Advanced Budgeting, `/courses/nutrition-masterclass-build-your-perfect-diet-meal-plan-2` was Cultural Intelligence. Add a line there if Search Console shows another old address.
