@@ -1,0 +1,41 @@
+{
+ "status": "DRAFT, not yet approved by Hamna. One programme so far (Driving Agility Through AI-Driven Supply Chains, live online, 17-18 Mar 2027). The In person column uses the site-wide format wording; this programme is currently listed live online only. 'Who should attend' left as it is.",
+ "file": "category-supply-chain.html",
+ "lede": "ForumMinds runs supply chain training for planning, procurement and logistics teams in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman &mdash; live online, in person, or in-house at your offices. Programmes cover demand forecasting, inventory policy and supplier risk, and where AI genuinely improves planning decisions rather than hiding them.",
+ "meta": "Supply chain training courses in the UAE, Saudi Arabia and across the GCC: demand forecasting, inventory policy, supplier risk and AI in supply chain planning, delivered online, in person or in-house.",
+ "skills_h2": "Skills your supply chain team will build",
+ "skills_intro": "Built for planners and supply chain managers, not software buyers. Delegates work with real demand data and finish with a deployment plan they can defend.",
+ "skills": [
+  ["Choosing the right forecasting method", "Know where machine learning beats classical forecasting, and where classical methods still win."],
+  ["Checking the data first", "Judge whether your data is good enough for the method a project or vendor proposes."],
+  ["Testing vendor claims", "Use a structured set of questions to expose weak AI claims before you buy."],
+  ["Inventory that follows confidence", "Set inventory policy that responds to how confident the forecast is, not to averages."],
+  ["Early warning on suppliers", "Monitor supplier risk and plan for disruption with buffers, dual sourcing and scenarios."],
+  ["A business case that holds up", "Build a realistic cost, benefit and payback case, with a person kept accountable for automated decisions."]
+ ],
+ "formats_h2": "Three ways to train your supply chain team",
+ "table": [
+  ["Best for", "Teams spread across offices or countries", "1–4 delegates", "5+ delegates or a whole department"],
+  ["Where", "Anywhere with a connection", "Regional venues across the GCC", "Your premises"],
+  ["Content", "Standard programme, fully interactive", "Standard programme, with peers from other organisations", "Built around your own data, suppliers and processes"],
+  ["Travel", "None", "Per delegate", "Facilitator only"]
+ ],
+ "why_h2": "Why supply chain leaders choose ForumMinds",
+ "why_intro": "Supply chain training only pays off if planning decisions improve afterwards. Our programmes are practical, built around real data and workshops, and delivered for organisations across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.",
+ "proof": [
+  "10+ years delivering corporate training, with 2,500+ professionals trained",
+  "350+ corporate clients in 48 countries",
+  "Hands-on workshops with real demand data",
+  "Delivery across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman",
+  "A written quotation the same working day",
+  "A digital certificate of completion for every delegate within five working days"
+ ],
+ "faq_h2": "Questions managers ask about supply chain training",
+ "faqs": [
+  ["Can you run supply chain training in-house for our team?", "Yes. Any programme can be delivered at your premises and built around your own data, suppliers and processes. It is usually the most cost-effective option for five or more delegates."],
+  ["Is the training available online?", "Yes. Driving Agility Through AI-Driven Supply Chains is scheduled as live online training, run by the same facilitator, fully interactive and not pre-recorded, so planners in different offices can attend together."],
+  ["Does our team need a data science background?", "No. The programme is intermediate level and designed for supply chain practitioners such as planners, procurement teams and S&OP leads, not data scientists."],
+  ["Which sectors is the training for?", "Manufacturing, retail and distribution, oil and gas, logistics and ports, pharmaceuticals and FMCG."],
+  ["Do delegates receive a certificate?", "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."]
+ ]
+}
