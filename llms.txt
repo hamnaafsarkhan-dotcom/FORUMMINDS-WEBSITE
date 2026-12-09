@@ -1,0 +1,41 @@
+# ForumMinds
+
+> Corporate training provider with 10+ years of experience and 2,500+ professionals trained. Headquartered in Karachi, delivering expert-led programmes across the Middle East, especially the UAE, Saudi Arabia and Qatar, as live online, in-person and in-house (client premises) training.
+
+ForumMinds runs short, practical programmes (typically two to three days) for organisations' managers and specialists. Every programme can also be delivered in-house and tailored to one organisation. Fees are per delegate; where a page says "On request", the price is quoted on enquiry. Enquiries: trainings@forumminds.com (response within one business day).
+
+## Programmes
+
+- [Excel Beyond the Basics: Modern Tools, Analysis & AI](https://forumminds.com/programme-excel-beyond-basics): 11–12 January 2027; 2 days; Live Online. Move past formulas into dynamic arrays, Power Query and the AI features now built into Excel — and know which of them to trust with a real dataset.
+- [The Elite Executive Assistant: From Support to Strategic Partner](https://forumminds.com/programme-elite-executive-assistant): 18–19 January 2027; 2 days; In-Person, Dubai, UAE (venue proposed). Anticipate rather than react: gatekeeping, upward management, stakeholder judgement and the commercial literacy that turns a support role into a partnership.
+- [Maintenance Scheduling using Big Data, IoT & Agent-Based Simulation](https://forumminds.com/programme-maintenance-scheduling): 1–3 February 2027; 3 days; In-Person, Doha, Qatar (venue proposed). Build maintenance schedules from condition data rather than calendars, using IoT telemetry and agent-based simulation to test a plan before committing to it.
+- [Executive Support Reimagined Through AI](https://forumminds.com/programme-executive-support-ai): 1–2 February 2027; 2 days; Live Online; USD 995 per delegate. A practical masterclass for EAs and PAs: strengthen the core skills of executive support and use AI with sound judgement to streamline daily work and create time for higher-value contribution.
+- [Cultural Intelligence for Global Leaders Masterclass](https://forumminds.com/programme-cultural-intelligence): 15–16 March 2027; 2 days; In-Person, Dubai, UAE (venue proposed). Lead teams that span nationalities and working cultures without defaulting to your own — the core leadership skill in a Gulf multinational.
+- [Driving Agility Through AI-Driven Supply Chains](https://forumminds.com/programme-ai-supply-chains): 17–18 March 2027; 2 days; Live Online. Where machine learning genuinely improves demand planning, inventory and supplier risk — and where it quietly makes decisions worse.
+- [Process Piping Vibration & Fatigue Management](https://forumminds.com/programme-piping-vibration): 22–24 March 2027; 3 days; In-Person, Hilton Hotel, Abu Dhabi, UAE; USD 3,295 per delegate. A three-day masterclass on vibration-induced fatigue (VIFF), AIV and FIV in process piping: design, assessment and troubleshooting under Energy Institute guidelines.
+- [Strategic Human Resources Management](https://forumminds.com/programme-strategic-hr): 23–24 March 2027; 2 days; In-Person, Riyadh, Saudi Arabia (venue proposed). Connect workforce planning, capability building and HR analytics to business strategy, and learn to make the people case in the language the board uses.
+- [Financial Modelling with Excel, Power BI & AI](https://forumminds.com/programme-financial-modelling-ai): 29–30 March 2027; 2 days; Live Online; USD 595 per delegate. Build integrated, auditable financial models in Excel, then extend them into Power BI dashboards and AI-assisted forecasting — with the judgement to know which tool each job actually needs.
+- [Advanced Budgeting and Forecasting](https://forumminds.com/programme-advanced-budgeting): 12–13 April 2027; 2 days; Live Online. Driver-based budgeting, rolling forecasts and scenario modelling — techniques for planning when the twelve-month annual budget has stopped being useful.
+- [AI-Ready Critical Thinking](https://forumminds.com/programme-ai-ready-critical-thinking): Dates on request; 2 days; In-House, At your premises. How to interrogate an AI-generated answer: spotting confident nonsense, testing reasoning, and deciding what still needs a human judgement call.
+
+## Training areas
+
+- [Leadership & Management](https://forumminds.com/category-leadership): Build the judgement, presence and cross-cultural fluency senior roles demand.
+- [Artificial Intelligence](https://forumminds.com/category-ai): Put AI to work in real business processes, not slideware.
+- [Oil, Gas & Heavy Industries](https://forumminds.com/category-oil-gas): Asset integrity, reliability and plant performance for process industries.
+- [Engineering & Technology](https://forumminds.com/category-engineering-tech): Applied engineering practice for maintenance, reliability and design teams.
+- [Financial Management](https://forumminds.com/category-financial-management): Budgeting, forecasting and analysis that survives contact with the business.
+- [Supply Chain Management](https://forumminds.com/category-supply-chain): Build supply chains that absorb disruption instead of amplifying it.
+- [Human Resources](https://forumminds.com/category-hr): Move HR from administration to genuine strategic contribution.
+- [Administration & Office Management](https://forumminds.com/category-office-administration): Elevate administrative roles into genuine business partnership.
+- [ESG & Sustainability](https://forumminds.com/category-esg): Meet reporting obligations and build a credible sustainability position.
+- [Contract Management](https://forumminds.com/category-contract-management): Negotiate, administer and close out contracts that hold up under pressure.
+
+## Key pages
+
+- [Training schedule](https://forumminds.com/training-schedule): upcoming dates, filterable by area, format and country
+- [All programmes](https://forumminds.com/programmes): the full catalogue
+- [Training formats](https://forumminds.com/training-formats): live online, in-person and in-house delivery
+- [About ForumMinds](https://forumminds.com/about)
+- [Contact](https://forumminds.com/contact): enquiries and in-house training requests
+- [Register](https://forumminds.com/register): register delegates for a scheduled programme
