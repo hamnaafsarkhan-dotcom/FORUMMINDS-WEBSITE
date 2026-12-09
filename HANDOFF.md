@@ -982,3 +982,15 @@ All ten category pages have the full layout and are live on forumminds.com. Bran
 **When a programme is added to Supply Chain, Engineering or Oil & Gas:** check the FAQs still hold. Supply Chain FAQ 2 names its single programme, and Engineering FAQ 3 names both of its programmes' levels.
 
 Always run `node tools/prerender.js` after changing `data/programmes.js`, and get Hamna's "go live" before pushing to `main`.
+
+## 19. Insights (blog) section (2026-12-09)
+
+A blog called **Insights**, added on branch `insights-blog`. Hamna chose the name and approved the first article's text.
+
+- **Pages:** `insights.html` (`/insights`, the list of articles, newest first) and one `insights-<slug>.html` per article (e.g. `/insights-corporate-training-trends-uae-2027`). Pages sit at the root like every other page, so the relative links, `tools/prerender.js` breadcrumbs and Netlify Pretty URLs all work unchanged.
+- **Generated, not hand-edited:** each article is a JSON file in `tools/insights-content/` (title tag, H1, meta description, date, lede, body HTML, call-to-action text). Run `python3 -I tools/insightsbuild.py .` then `node tools/prerender.js` (it adds the breadcrumb data, which the build script overwrites). The script copies `<head>` icons/fonts, the header and the footer from `about.html`, so rerun it after any shared header/footer change.
+- **Structured data:** BlogPosting per article (author and publisher = the site's Organization), Blog on the list page, BreadcrumbList from prerender.
+- **Menu:** "Insights" added to the main nav (between Training Schedule and Contact) and to the footer Company list on all 28 pages (not calendar.html, the redirect stub). llms.txt "Key pages" lists it (edit in prerender.js `llmsTxt()`); sitemap.xml has both new addresses.
+- **Styles:** `.article`, `.article__meta`, `.article__related`, `.post-list`, `.post-card*` at the end of main.css.
+- **Article facts:** statistics in the first article were checked on 2026-12-09 (WEF Future of Jobs 2027; Informa Connect UAE Skills Index via Khaleej Times). Leadership is 32.7% of listings; figures that could not be traced were removed. Don't reintroduce unsourced numbers.
+- **Adding an article:** write and get approval, save as a new JSON (set `date` to the publish date), run the two commands, add its address to sitemap.xml, preview, then "go live".

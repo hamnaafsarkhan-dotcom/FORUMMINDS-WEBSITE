@@ -37,5 +37,6 @@ ForumMinds runs short, practical programmes (typically two to three days) for or
 - [All programmes](https://forumminds.com/programmes): the full catalogue
 - [Training formats](https://forumminds.com/training-formats): live online, in-person and in-house delivery
 - [About ForumMinds](https://forumminds.com/about)
+- [Insights](https://forumminds.com/insights): articles on corporate training in the UAE and the GCC
 - [Contact](https://forumminds.com/contact): enquiries and in-house training requests
 - [Register](https://forumminds.com/register): register delegates for a scheduled programme

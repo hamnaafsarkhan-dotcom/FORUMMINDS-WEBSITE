@@ -204,6 +204,7 @@ function llmsTxt() {
     "- [All programmes](" + SITE + "programmes): the full catalogue",
     "- [Training formats](" + SITE + "training-formats): live online, in-person and in-house delivery",
     "- [About ForumMinds](" + SITE + "about)",
+    "- [Insights](" + SITE + "insights): articles on corporate training in the UAE and the GCC",
     "- [Contact](" + SITE + "contact): enquiries and in-house training requests",
     "- [Register](" + SITE + "register): register delegates for a scheduled programme",
     "");
