@@ -908,3 +908,10 @@ Three of the open SEO items from §13, done in a cloud session.
 `node tools/prerender.js` therefore now updates breadcrumbs and llms.txt too. Still open from §13:
 fuller category pages, trainer details, the logo-wall check.
 
+
+**Checked live (2026-12-09).** llms.txt is served. Google's Rich Results Test on /contact found
+Breadcrumbs and Organisation as valid (the Organisation warnings are optional fields such as phone
+and street address, deliberately left out). Search Console live tests passed for /, /contact and
+/programmes, and indexing was requested for all three; the earlier "Alternative page with proper
+canonical tag" on /contact came from a 26 Nov crawl, before the §13 canonical fix. Next check:
+the Search Console Pages report around 16 Dec.
