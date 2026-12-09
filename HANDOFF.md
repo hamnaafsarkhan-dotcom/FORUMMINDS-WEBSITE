@@ -915,3 +915,17 @@ and street address, deliberately left out). Search Console live tests passed for
 /programmes, and indexing was requested for all three; the earlier "Alternative page with proper
 canonical tag" on /contact came from a 26 Nov crawl, before the §13 canonical fix. Next check:
 the Search Console Pages report around 16 Dec.
+
+## 18. Fuller category pages: HR first (2026-12-09)
+
+`category-hr.html` grew from a short list to a full landing page, text approved by Hamna:
+a short-answer lede naming the six GCC countries (Hamna confirmed delivery in the UAE, Saudi
+Arabia, Qatar, Kuwait, Bahrain and Oman), "Skills your HR team will build" (six cards),
+"Three ways to train your HR team" (the `.cmp` table from training-formats.html), "Why HR
+leaders choose ForumMinds" (only figures already on the site), the existing "Who should
+attend", and five FAQs with a matching static FAQPage JSON-LD block in `<head>`: edit the
+visible questions and the JSON-LD together. Meta description rewritten for search.
+
+Also: contact.html's FAQ no longer claims "over 500 topics" (unverified; Hamna asked for a
+safer wording); about.html and contact.html `areaServed` and the llms.txt intro now list all
+six GCC countries. Next: Leadership, then the other eight categories, same pattern.
