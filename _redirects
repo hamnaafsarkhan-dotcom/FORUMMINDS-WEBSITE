@@ -11,6 +11,17 @@
 # query strings (e.g. ?tutor-course-filter-category=53) are ignored for
 # matching.
 
+# Internal files: in the repo for whoever edits the site, not for visitors.
+# Netlify publishes the whole folder, so without these lines anyone could
+# read the notes at forumminds.com/HANDOFF.md. "404!" forces a not-found
+# response even though the file exists (/not-found is deliberately missing,
+# so Netlify shows its standard not-found page). Add any new internal file here.
+/HANDOFF.md              /not-found   404!
+/CLAUDE.md               /not-found   404!
+/register-handler.php    /not-found   404!
+/.htaccess               /not-found   404!
+/tools/*                 /not-found   404!
+
 # Registration
 /student-registration     /register              301
 /instructor-registration  /contact               301

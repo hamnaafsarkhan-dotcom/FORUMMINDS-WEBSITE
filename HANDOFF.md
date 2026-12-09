@@ -761,3 +761,113 @@ Also: removed the duplicate `programmes-render.js` tag on category-leadership.ht
 Not done here (open SEO items): dates, enrolment panel and Course JSON-LD on programme pages are still injected by script (could be prerendered the same way); the home stat counters reset to 0 until scrolled into view; trainer details ("Industry Expert"); fuller category pages; whether every client logo on the logo wall is a confirmed client.
 
 **Redirects (2026-12-08).** `_redirects` at the root sends old WordPress addresses Google still listed (`/student-registration`, `/courses/*`, `/course-category/*`) to their replacements with 301s. Two old demo-theme slugs held real programmes: `/courses/wordpress-for-beginners-master-wordpress-quickly` was Advanced Budgeting, `/courses/nutrition-masterclass-build-your-perfect-diet-meal-plan-2` was Cultural Intelligence. Add a line there if Search Console shows another old address.
+
+---
+
+> **Sections 14 and 15 were written on the owner's PC in Sept–Oct 2026 and only added to GitHub on 2026-12-09**, after §12–13 already existed, hence the order. The reasoning and rules in them still hold. **Some facts have since changed:** Financial Modelling is now 29–30 Mar 2027, Advanced Budgeting 12–13 Apr 2027, Elite Executive Assistant 18–19 Jan 2027 (see §12), and the catalogue has 11 programmes. Trust `data/programmes.js` for current dates and prices.
+
+## 14. Tenth programme and the first real price (2026-09-11)
+
+`financial-modelling-ai` — "Financial Modelling with Excel, Power BI & AI", 16–17 November 2026,
+Live Online, Advanced, USD 595, facilitated by Duncan Williamson. Committed as `fb3322f` and
+pushed to `origin/main`, which is what put it live.
+
+**This is the first programme that is not a placeholder.** The other nine still say "On request"
+and "Industry Expert" (§5.2). That is the only reason this change touched JS at all, and it is
+the part worth understanding before adding the next one.
+
+### The `offers` guard
+
+`assets/js/programme-page.js` now emits a schema.org `offers` block in the `Course` JSON-LD, but
+only when the programme carries **both** `feeAmount` (a number) and `feeCurrency`. The nine
+"On request" programmes have neither, so they emit no `offers` at all — deliberate and unchanged:
+a price field with no price in it is worse than no price field. This supersedes the note in §10
+that said `offers` was omitted outright.
+
+A priced programme therefore has two fee fields that must be kept in step by hand:
+
+- `fee` — the human string rendered in the enrolment panel (`"USD 595 per delegate"`).
+- `feeAmount` / `feeCurrency` — the machine-readable pair (`595` / `"USD"`) that Google reads.
+
+Set only `fee` and the page still renders correctly; it just states no price to search engines.
+
+### What a full programme addition touches
+
+Six files, which is the checklist for the next one:
+
+1. `data/programmes.js` — the programme block (and its header notes, if a claim there changes).
+2. `programme-financial-modelling-ai.html` — the detail page, copied from
+   `programme-excel-beyond-basics.html`. The header/nav/footer boilerplate is byte-identical to
+   its source; only the CTA copy and the `register.html?programme=<slug>` link differ. This page
+   also adds two sections the others do not have: **Session timings** and **Fees**.
+3. `assets/img/programmes/financial-modelling-ai.jpg` — 960x640, matching every other card.
+4. `assets/img/programmes/CREDITS.txt` — the StockSnap licence line.
+5. `sitemap.xml` — one `<url>` block, since it is hand-maintained (§2).
+6. `assets/js/programme-page.js` — **only** because of the price. A normal addition skips this.
+
+Nothing else needed editing. The home page, all 10 category pages, the training schedule and the
+register dropdown picked the programme up from `data/programmes.js` on their own — the design
+described in §3 holding up under its first real test since launch. Verified before committing:
+no page hardcodes a programme slug, and no static copy anywhere quotes a programme count.
+
+### Two things deliberately left as they are
+
+- **The sitemap `lastmod` on the new entry reads `2026-09-09`**, the day the page was written,
+  rather than the 11th when it shipped. Harmless, but wrong if you are being strict.
+- **The "USD 495 per delegate when you book three or more" group rate exists only as page copy**
+  in the Fees section of the detail page. It is not in `data/programmes.js`, so it reaches no
+  listing and no structured data. If group pricing becomes a pattern rather than a one-off it
+  wants a real field — the price already lives in three places (`fee`, `feeAmount`, and that
+  Fees section), and a fourth hand-maintained copy is how these drift.
+
+---
+
+## 15. Rescheduling the finished programmes (2026-10-28)
+
+By 28 October 2026 six of the ten programmes had run. Each got a new date between December 2026
+and March 2027, changing only `startDate`/`endDate` in `data/programmes.js`. Committed as
+`894b77e` and pushed to `origin/main`. No other file needed touching: every page reads dates
+from `programmes.js`, and none hardcodes one.
+
+| Programme (slug) | Last run | New dates |
+|---|---|---|
+| `piping-vibration` (Online, 3 days) | 24–26 Aug 2026 | Mon 7 – Wed 9 Dec 2026 |
+| `excel-beyond-basics` (Online, 2 days) | 10–11 Aug 2026 | Mon 11 – Tue 12 Jan 2027 |
+| `maintenance-scheduling` (Doha, 3 days) | 12–14 Oct 2026 | Mon 1 – Wed 3 Feb 2027 |
+| `cultural-intelligence` (Dubai, 2 days) | 14–15 Sep 2026 | Mon 15 – Tue 16 Mar 2027 |
+| `ai-supply-chains` (Online, 2 days) | 21–22 Sep 2026 | Wed 17 – Thu 18 Mar 2027 |
+| `strategic-hr` (Riyadh, 2 days) | 24–25 Aug 2026 | Tue 23 – Wed 24 Mar 2027 |
+
+The three November programmes stay on their original dates: Elite Executive Assistant
+(10–11 Nov), Financial Modelling (16–17 Nov) and Advanced Budgeting (18–19 Nov).
+`ai-ready-critical-thinking` is still undated (§5.3).
+
+### Rules the new dates follow
+
+- **Monday to Thursday only.** No Saturdays or Sundays, and no Fridays either, because UAE
+  government works a half day then.
+- **No UAE public holidays.** Specifically the UAE National Day / Commemoration Day week
+  (30 Nov – 3 Dec 2026) and New Year's Day (1 Jan 2027).
+- **Nothing during Ramadan or Eid al-Fitr** (about 8 Feb – 11 Mar 2027). Ramadan is not a public
+  holiday, but working hours are shorter and fewer delegates attend.
+- **Other periods kept clear:**
+  - Christmas and New Year week (21 Dec – 1 Jan), which is quiet for expatriate delegates.
+  - Saudi Founding Day (22 Feb).
+  - Qatar National Day (18 Dec) and Qatar Sports Day (9 Feb).
+- **Excel is in January, not November,** so it doesn't take delegates from Financial Modelling
+  and Advanced Budgeting.
+
+### Still to check
+
+- **The March dates follow the moon.** Ramadan and Eid depend on the moon sighting. Re-check
+  these three programmes once the UAE Cabinet announces the Eid al-Fitr holiday:
+  - `cultural-intelligence`
+  - `ai-supply-chains`
+  - `strategic-hr` (Riyadh, so check Saudi Arabia's Eid holiday too)
+- **Fallback dates if a March slot fails:** Cultural Intelligence 24–25 Nov 2026. Strategic HR
+  19–20 Jan 2027. AI Supply Chains 25–26 Jan 2027.
+- **Only one run per programme.** `programmes.js` holds a single `startDate`/`endDate` pair, so
+  a programme cannot appear twice on the calendar. Running one twice in the same period needs a
+  schema change (e.g. a `sessions` array). Do not duplicate the block: the slug must be unique.
+
+**Internal files hidden (2026-12-09).** `HANDOFF.md`, `CLAUDE.md`, `register-handler.php`, `.htaccess` and `tools/` were publicly readable on forumminds.com because Netlify publishes the whole repo. `_redirects` now answers 404 for them (top of the file). Add any new internal file there.
