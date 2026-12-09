@@ -138,6 +138,7 @@ logos/                              Client/partner logos for the logo wall (ADNO
 - **Training schedule page built (2026-08-01)** and the nav item renamed from "Calendar" to "Training Schedule" across every page — see §8.
 - Full design system built in `assets/css/main.css`: colour palette derived from the ForumMinds logo (navy `--accent`/`--deep` + gold `--gold`, with accessibility contrast ratios documented inline), fluid type scale, spacing scale, shared header/footer across all pages.
 - Hero section on `index.html` uses a distinct typeface pair (Playfair Display / Inter) loaded only on that page, with a documented one-line rollback to the site-wide pair (Newsreader/Archivo) if the four-typeface footprint becomes a problem.
+- **All ten category pages rebuilt as full landing pages (2026-12-09):** intro, skills or topics, formats table, proof points, who should attend, FAQs with FAQPage data. Contract Management and ESG have no programmes yet and are enquiry pages. See §18.
 - Registration form (`register.html` + `assets/js/register.js`) fully built: dropdown populated from programmes data, client-side validation, success/error states — everything except actually sending the submission anywhere (see §5).
 
 ---
@@ -296,7 +297,8 @@ Removed: `images/engineer.jpg` (13.8MB), `images/happy-young-man-architect-hard-
 - Read the `:root` block at the top of `assets/css/main.css` before making any visual change — every colour, font, and spacing value is a token there.
 - If asked to add a programme: follow the numbered instructions at the top of `data/programmes.js` (copy a block, fill in `startDate`/`endDate` as `YYYY-MM-DD`, set `category` to existing IDs, point `url` at a detail page or leave `""` to fall back to the register page).
 - If asked to add a new page: copy the header/footer markup verbatim from an existing page (e.g. `about.html`) since there's no shared template.
-- No test suite, no CI, no deployment pipeline exists — verify changes by opening the file in a browser.
+- No test suite and no CI. Verify changes by opening the file in a browser, or with a headless-browser screenshot in a cloud session. Deployment: pushing to `main` publishes the live site through Netlify (see the top of this file), so only push to `main` after Hamna says "go live".
+- Category pages: see §18, especially its last part, "Status and how to change a category page later".
 
 ---
 
@@ -916,7 +918,7 @@ and street address, deliberately left out). Search Console live tests passed for
 canonical tag" on /contact came from a 26 Nov crawl, before the §13 canonical fix. Next check:
 the Search Console Pages report around 16 Dec.
 
-## 18. Fuller category pages: HR first (2026-12-09)
+## 18. Fuller category pages: all ten done (2026-12-09)
 
 `category-hr.html` grew from a short list to a full landing page, text approved by Hamna:
 a short-answer lede naming the six GCC countries (Hamna confirmed delivery in the UAE, Saudi
@@ -936,7 +938,7 @@ six GCC countries. Next: Leadership, then the other eight categories, same patte
 
 **AI page (2026-12-09).** Text approved by Hamna (kept the "good starting point" recommendation in FAQ 3) and built from `tools/category-content/ai.json`. Live on forumminds.com since 2026-12-09. The "Who should attend" line now says most programmes are for practitioners and AI-Ready Critical Thinking is open to all levels (Hamna approved). This line is hand-edited in category-ai.html, not in ai.json. Next: Engineering & Tech, Oil & Gas, Supply Chain, Contract Management, ESG.
 
-**For the next session:** Hamna starts each remaining category in a new session. Work on branch `claude/category-pages`. Next is Engineering & Tech: read its programme pages, write `tools/category-content/engineering-tech.json` (copy ai.json's shape, with a `status` line listing anything unconfirmed), show Hamna the text in plain words, then build, preview and wait for "go live". Remaining after that: Oil & Gas, Supply Chain, Contract Management, ESG.
+**For the next session (superseded):** this paragraph listed Engineering & Tech as next. All ten category pages are now done; see "Status and how to change a category page later" at the end of this section.
 
 **Engineering & Technology page (2026-12-09).** Text approved by Hamna and built from `tools/category-content/engineering-tech.json`. FAQ 2 and the formats table say the programmes can run live online (approved as drafted, although both current Engineering programmes are listed in-person only). "Who should attend" hand-edited in category-engineering-tech.html: dropped "Graduate engineers moving into field roles", added asset integrity and inspection engineers, and turnaround and shutdown planners. The Piping Vibration trainer stays confidential. Live on forumminds.com since 2026-12-09. Next: Oil & Gas, Supply Chain, Contract Management, ESG.
 
@@ -950,3 +952,30 @@ six GCC countries. Next: Leadership, then the other eight categories, same patte
 - **Empty practice areas:** `FMDocket.NONE_YET` in assets/js/site.js is a "No public sessions scheduled yet / tell us what you need" message. programmes-render.js shows it (and hides the format chips and the counter) when a locked category has no programmes at all, and tools/prerender.js writes the same message into the static HTML. When a programme is added to such an area the normal list returns automatically, but the page's lede, topics heading and FAQ 1 then need rewriting.
 
 All ten category pages now have the full layout.
+
+### Status and how to change a category page later (updated 2026-12-09)
+
+All ten category pages have the full layout and are live on forumminds.com. Branch `claude/category-pages` and `main` were identical at commit `ab14c02`.
+
+| Page | Text file in `tools/category-content/` | Hand edits in the HTML (not in the JSON) | Notes |
+|---|---|---|---|
+| HR | none (hand-built first) | whole page | Pattern the script copies |
+| Leadership | `leadership.json` || none recorded | |
+| Financial Management | `financial-management.json` || none recorded | |
+| Administration & Office Mgmt | `office-administration.json` || none recorded | FAQ 3 names AI-Ready Critical Thinking only |
+| AI | `ai.json` | "Who should attend" intro | |
+| Engineering & Technology | `engineering-tech.json` | "Who should attend" list | Says live online is possible |
+| Oil, Gas & Heavy Industries | `oil-gas.json` | none | Same programmes as Engineering: keep wording different |
+| Supply Chain | `supply-chain.json` | none | FAQ 2 and 3 describe the one programme |
+| Contract Management | `contract-management.json` | "Who should attend" intro, bottom banner text | Enquiry page, no programmes yet |
+| ESG & Sustainability | `esg.json` | "Who should attend" intro, bottom banner text | Enquiry page, no programmes yet |
+
+**To change text on a page that is already built:** `tools/catbuild.py` refuses to run on a page that already has FAQ data, so edit the page's HTML directly. Update the JSON file to match so it stays an accurate record. Two things are written in more than one place:
+- **Meta description:** appears three times in `<head>` (`description`, `og:description`, `twitter:description`); change all three.
+- **FAQs:** the visible `<details>` questions and the FAQPage JSON-LD block in `<head>` must say the same thing.
+
+**When a programme is added to Contract Management or ESG:** the programme list appears by itself (no code change needed). Then rewrite that page's lede, the "Possible topics" heading and intro, FAQ 1 ("Are there scheduled dates…") and its JSON-LD copy, and the "Who should attend" intro if needed.
+
+**When a programme is added to Supply Chain, Engineering or Oil & Gas:** check the FAQs still hold. Supply Chain FAQ 2 names its single programme, and Engineering FAQ 3 names both of its programmes' levels.
+
+Always run `node tools/prerender.js` after changing `data/programmes.js`, and get Hamna's "go live" before pushing to `main`.
