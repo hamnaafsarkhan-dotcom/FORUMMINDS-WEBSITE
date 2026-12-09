@@ -1,0 +1,41 @@
+{
+ "status": "DRAFT, not yet approved by Hamna. To confirm: (1) whether the two Engineering programmes can run live online (both are listed in-person only; FAQ 2 and the table's Live online column assume yes); (2) the 'Who should attend' change (drop 'Graduate engineers moving into field roles', add asset integrity / turnaround planners), which is a hand edit in category-engineering-tech.html, not in this file. Piping Vibration trainer stays confidential: no name anywhere.",
+ "file": "category-engineering-tech.html",
+ "lede": "ForumMinds runs advanced engineering and maintenance training for technical teams in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman &mdash; in person at regional venues, or in-house at your site. Programmes start where a degree finishes: diagnosing vibration and fatigue in process piping, turning condition data into maintenance schedules, and making engineering calls you can defend.",
+ "meta": "Engineering and maintenance training courses in the UAE, Qatar and across the GCC: piping vibration and fatigue under EI guidelines, and condition-based maintenance scheduling with IoT and simulation.",
+ "skills_h2": "Skills your engineering team will build",
+ "skills_intro": "These programmes are built for practising engineers, not beginners. Every day ends with a workshop or case exercise on realistic plant problems.",
+ "skills": [
+  ["Finding vibration fatigue risk", "Spot where vibration-induced fatigue is most likely in a process unit, from source to consequence."],
+  ["Screening to EI guidelines", "Apply Energy Institute screening and risk ranking to decide what needs inspection, measurement or specialist review."],
+  ["Diagnosing the real cause", "Separate a root cause from a symptom, including flow-induced and acoustic-induced vibration."],
+  ["Trusting condition data", "Judge whether plant telemetry is fit to use, and handle gaps, drift and sensor failure."],
+  ["Scheduling by condition", "Move from calendar-based to condition-based maintenance, within real resource and shutdown limits."],
+  ["Testing a plan before committing", "Use agent-based simulation to test a schedule against failure uncertainty, then defend it to operations."]
+ ],
+ "formats_h2": "Three ways to train your engineering team",
+ "table": [
+  ["Best for", "Teams spread across sites or countries", "1–4 delegates", "5+ delegates or a whole department"],
+  ["Where", "Anywhere with a connection", "Regional venues such as Abu Dhabi and Doha", "Your premises"],
+  ["Content", "Standard programme, fully interactive", "Standard programme, with peers from other organisations", "Built around your own equipment, data and case material"],
+  ["Travel", "None", "Per delegate", "Facilitator only"]
+ ],
+ "why_h2": "Why engineering leaders choose ForumMinds",
+ "why_intro": "Engineering training only pays off if it changes decisions on the plant. Our programmes are technical, built around hands-on case exercises, and delivered for organisations across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.",
+ "proof": [
+  "10+ years delivering corporate training, with 2,500+ professionals trained",
+  "350+ corporate clients in 48 countries",
+  "A hands-on case exercise or workshop at the end of every day",
+  "Delivery across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman",
+  "A written quotation the same working day",
+  "A digital certificate of completion for every delegate within five working days"
+ ],
+ "faq_h2": "Questions managers ask about engineering training",
+ "faqs": [
+  ["Can you run engineering training in-house for our team?", "Yes. Any programme can be delivered at your premises and rebuilt around your own equipment, processes and case material. It is usually the most cost-effective option for five or more delegates."],
+  ["Is the training available online?", "Yes. Live online sessions are run by the same facilitator, fully interactive and not pre-recorded, so engineers at different sites can attend together."],
+  ["What level are these programmes?", "They are for practising engineers, not beginners. Process Piping Vibration & Fatigue Management is intermediate level, and Maintenance Scheduling using Big Data, IoT & Agent-Based Simulation is advanced."],
+  ["Which industries are the programmes for?", "Mainly process and heavy industries: oil and gas, petrochemicals, refining, LNG, power generation, chemical processing, mining and heavy manufacturing."],
+  ["Do delegates receive a certificate?", "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."]
+ ]
+}
