@@ -1,24 +1,61 @@
 {
- "status": "DRAFT, NOT YET APPROVED by Hamna. Open question: FAQ 3 (AI programmes need no technical skills) is inferred, confirm before building.",
  "file": "category-office-administration.html",
  "lede": "ForumMinds runs practical training for executive assistants, office managers and administrative professionals in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman &mdash; live online, in person, or in-house at your offices. Programmes help support professionals become trusted business partners who anticipate decisions, manage upward and work confidently with AI.",
  "meta": "Executive assistant and office administration training in the UAE, Saudi Arabia and across the GCC: managing upward, board papers and AI for executive support, delivered online, in person or in-house.",
  "skills_h2": "Skills your support team will build",
  "skills_intro": "Executive assistants and office managers hold more organisational context than almost anyone around them. These are the skills our programmes build to turn that context into influence.",
  "skills": [
-  ["Anticipating, not reacting", "Move from task handling to seeing what is needed before it is asked."],
-  ["Managing upward", "Influence an executive without overstepping."],
-  ["Prioritising under pressure", "Decide what matters when everything is presented as urgent."],
-  ["Board and committee papers", "Prepare and run them to a professional standard."],
-  ["AI in daily workflows", "Use AI to streamline routine work and free time for higher-value tasks."],
-  ["Checking AI output", "Spot invented facts and decide what still needs human judgement."]
+  [
+   "Anticipating, not reacting",
+   "Move from task handling to seeing what is needed before it is asked."
+  ],
+  [
+   "Managing upward",
+   "Influence an executive without overstepping."
+  ],
+  [
+   "Prioritising under pressure",
+   "Decide what matters when everything is presented as urgent."
+  ],
+  [
+   "Board and committee papers",
+   "Prepare and run them to a professional standard."
+  ],
+  [
+   "AI in daily workflows",
+   "Use AI to streamline routine work and free time for higher-value tasks."
+  ],
+  [
+   "Checking AI output",
+   "Spot invented facts and decide what still needs human judgement."
+  ]
  ],
  "formats_h2": "Three ways to train your support team",
  "table": [
-  ["Best for", "Assistants supporting executives in different locations", "1–4 delegates", "5+ delegates or a whole support team"],
-  ["Where", "Anywhere with a connection", "Regional venues such as Dubai", "Your premises"],
-  ["Content", "Standard programme, fully interactive", "Standard programme, with peers from other organisations", "Built around your own executives, systems and procedures"],
-  ["Travel", "None", "Per delegate", "Facilitator only"]
+  [
+   "Best for",
+   "Assistants supporting executives in different locations",
+   "1–4 delegates",
+   "5+ delegates or a whole support team"
+  ],
+  [
+   "Where",
+   "Anywhere with a connection",
+   "Regional venues such as Dubai",
+   "Your premises"
+  ],
+  [
+   "Content",
+   "Standard programme, fully interactive",
+   "Standard programme, with peers from other organisations",
+   "Built around your own executives, systems and procedures"
+  ],
+  [
+   "Travel",
+   "None",
+   "Per delegate",
+   "Facilitator only"
+  ]
  ],
  "why_h2": "Why organisations choose ForumMinds for executive support training",
  "why_intro": "Support training only pays off if your executives notice the difference. Our programmes are practical, built around real executive-office situations, and delivered for organisations across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.",
@@ -32,10 +69,25 @@
  ],
  "faq_h2": "Questions executives and office managers ask",
  "faqs": [
-  ["Can you run this training in-house for our assistants?", "Yes. Any programme can be delivered at your premises and built around your own executives, systems and procedures. It is usually the most cost-effective option for five or more delegates."],
-  ["Is the training available online?", "Yes. Live online sessions are run by the same facilitator, fully interactive and not pre-recorded, so assistants in different offices can attend together."],
-  ["Do delegates need to be good with technology to join the AI programmes?", "No. The AI programmes start from the basics and focus on practical, everyday use rather than technical skills."],
-  ["Do delegates receive a certificate?", "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."],
-  ["Are these programmes for junior or senior assistants?", "They are pitched at practising assistants and office professionals rather than beginners, up to senior executive assistants and chiefs of staff."]
+  [
+   "Can you run this training in-house for our assistants?",
+   "Yes. Any programme can be delivered at your premises and built around your own executives, systems and procedures. It is usually the most cost-effective option for five or more delegates."
+  ],
+  [
+   "Is the training available online?",
+   "Yes. Live online sessions are run by the same facilitator, fully interactive and not pre-recorded, so assistants in different offices can attend together."
+  ],
+  [
+   "Do delegates need a technical background for AI-Ready Critical Thinking?",
+   "No. AI-Ready Critical Thinking is deliberately tool-agnostic and requires no technical background."
+  ],
+  [
+   "Do delegates receive a certificate?",
+   "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."
+  ],
+  [
+   "Are these programmes for junior or senior assistants?",
+   "They are pitched at practising assistants and office professionals rather than beginners, up to senior executive assistants and chiefs of staff."
+  ]
  ]
 }
