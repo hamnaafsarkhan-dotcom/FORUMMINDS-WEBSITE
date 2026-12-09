@@ -1,0 +1,40 @@
+{
+ "file": "category-financial-management.html",
+ "lede": "ForumMinds runs practical finance training for finance teams and budget holders in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman &mdash; live online, in person, or in-house at your offices. Programmes cover the modelling, budgeting and forecasting skills that produce numbers the business will actually act on.",
+ "meta": "Finance training courses in the UAE, Saudi Arabia and across the GCC: financial modelling, budgeting, forecasting and Power BI, delivered online, in person or in-house.",
+ "skills_h2": "Skills your finance team will build",
+ "skills_intro": "Finance teams are asked to forecast further ahead with less certainty than ever. These are the skills our finance programmes build.",
+ "skills": [
+  ["Financial models people trust", "Structured Excel models with assumptions that are visible and easy to challenge."],
+  ["Driver-based budgets", "Budgets tied to how the business really runs, not last year plus five per cent."],
+  ["Rolling forecasts", "A forecast process people actually keep up to date."],
+  ["Scenarios and sensitivity", "Show ranges and find the assumptions that really move the numbers."],
+  ["Dashboards in Power BI", "Turn models into reports managers can read at a glance."],
+  ["AI in finance work", "Use AI tools and Python in Excel for forecasting and spotting unusual figures."]
+ ],
+ "formats_h2": "Three ways to train your finance team",
+ "table": [
+  ["Best for", "Finance teams across several sites or countries", "1–4 delegates", "5+ delegates or a whole finance function"],
+  ["Where", "Anywhere with a connection", "Regional venues such as Dubai and Riyadh", "Your premises"],
+  ["Content", "Standard programme, hands-on in Excel", "Standard programme, with peers from other organisations", "Built around your own budget, models and reports"],
+  ["Travel", "None", "Per delegate", "Facilitator only"]
+ ],
+ "why_h2": "Why finance leaders choose ForumMinds",
+ "why_intro": "Finance training only pays off if the next budget and forecast are better. Our programmes are hands-on, led by practitioners, and built for organisations across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.",
+ "proof": [
+  "10+ years delivering corporate training, with 2,500+ professionals trained",
+  "350+ corporate clients in 48 countries",
+  "Hands-on sessions: delegates build in Excel and Power BI, not just watch slides",
+  "Delivery across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman",
+  "A written quotation the same working day",
+  "A digital certificate of completion for every delegate within five working days"
+ ],
+ "faq_h2": "Questions finance managers ask",
+ "faqs": [
+  ["Can you run finance training in-house using our own numbers?", "Yes. In-house programmes can be built around your own budget templates, models and reports, so your team practises on the work they do every month."],
+  ["Is the training available online?", "Yes. Live online sessions are run by the same facilitator, fully interactive and not pre-recorded. Delegates work in Excel alongside the facilitator."],
+  ["What do delegates need to bring?", "A laptop with Microsoft Excel. Power BI Desktop is free to install, and we send set-up instructions before the programme."],
+  ["Do delegates receive a certificate?", "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."],
+  ["Are these programmes for finance staff only?", "No. Budget holders and managers outside finance attend too, especially the budgeting and forecasting programme."]
+ ]
+}
