@@ -1,0 +1,44 @@
+{
+ "status": "DRAFT, not yet approved by Hamna. Option A (2026-12-09): no programmes in this area yet, so the page is an enquiry page. Topics are taken only from wording already on the site (ESG reporting, disclosure, frameworks, data, sustainability strategy, investor and lender scrutiny, board oversight). attend_intro and cta_text are applied by hand after catbuild (see HANDOFF).",
+ "file": "category-esg.html",
+ "lede": "ForumMinds arranges ESG and sustainability training for reporting, finance and leadership teams in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman &mdash; live online, in person, or in-house at your offices. No public sessions are scheduled in this area yet, so tell us what your team needs and we will propose a programme built around it.",
+ "meta": "ESG and sustainability training for teams in the UAE, Saudi Arabia and across the GCC: reporting, disclosure, ESG data and sustainability strategy, arranged online, in person or in-house for your team.",
+ "skills_eyebrow": "Possible topics",
+ "skills_h2": "Topics an ESG programme can cover",
+ "skills_intro": "These are typical topics in this area. Tell us which matter to your team, and we will confirm an outline and a trainer with you before anything is booked.",
+ "skills": [
+  ["Reporting frameworks", "The ESG frameworks and standards your organisation reports against, and what they ask for."],
+  ["ESG data", "Collecting and checking the data behind a disclosure so it stands up to scrutiny."],
+  ["Disclosure", "Writing ESG disclosures that are accurate, consistent and defensible."],
+  ["Sustainability strategy", "Building a credible sustainability position, not just a report."],
+  ["Investor and lender expectations", "What international partners, investors and lenders look for, and how to respond."],
+  ["Board oversight", "How boards and executives oversee ESG risk and performance."]
+ ],
+ "formats_h2": "Three ways to train your team",
+ "table": [
+  ["Best for", "Teams spread across offices or countries", "1–4 delegates", "5+ delegates or a whole department"],
+  ["Where", "Anywhere with a connection", "Regional venues across the GCC", "Your premises"],
+  ["Content", "Programme agreed with you, fully interactive", "Programme agreed with you, with peers from other organisations", "Built around your own reporting, data and case material"],
+  ["Travel", "None", "Per delegate", "Facilitator only"]
+ ],
+ "why_h2": "Why organisations choose ForumMinds",
+ "why_intro": "We arrange corporate training across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, and agree the content with you before anything is booked.",
+ "proof": [
+  "10+ years delivering corporate training, with 2,500+ professionals trained",
+  "350+ corporate clients in 48 countries",
+  "Live online, in person or in-house delivery",
+  "Delivery across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman",
+  "A written quotation the same working day",
+  "A digital certificate of completion for every delegate within five working days"
+ ],
+ "faq_h2": "Questions managers ask about ESG training",
+ "faqs": [
+  ["Are there scheduled dates for ESG training?", "Not yet. No public sessions are scheduled in this area at the moment. Email trainings@forumminds.com and we can arrange training for your own team, or let you know when a public session is planned."],
+  ["Can you run ESG training in-house for our team?", "Yes. We can build a programme around your own reporting, data and case material and deliver it at your premises. It is usually the most cost-effective option for five or more delegates."],
+  ["Is the training available online?", "Yes. Live online sessions are run by the facilitator in real time, fully interactive and not pre-recorded, so teams in different offices can attend together."],
+  ["How do we get a price?", "Tell us the topics, the number of delegates and the format you prefer. We send a written quotation the same working day, and no payment is taken online."],
+  ["Do delegates receive a certificate?", "Yes. Every delegate who completes a programme receives a ForumMinds certificate of completion, issued digitally within five working days of the final session."]
+ ],
+ "attend_intro": "Training in this area is aimed at practitioners rather than beginners. Delegates typically hold one of the following roles.",
+ "cta_text": "Tell us what your team needs and we will propose an ESG programme built around your own reporting, data and case material."
+}

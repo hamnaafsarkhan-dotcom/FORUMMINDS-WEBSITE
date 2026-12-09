@@ -28,7 +28,7 @@ new = f'''
   <section class="section section--panel">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">What your team will learn</span>
+        <span class="eyebrow">{e(cfg.get("skills_eyebrow", "What your team will learn"))}</span>
         <h2>{e(cfg["skills_h2"])}</h2>
         <p class="measure">{e(cfg["skills_intro"])}</p>
       </div>

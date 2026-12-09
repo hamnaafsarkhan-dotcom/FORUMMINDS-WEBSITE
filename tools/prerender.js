@@ -64,9 +64,9 @@ vm.runInContext(
 const { FM, FMDocket, FMProgrammePage } = sandbox;
 
 /* FMDocket.render() writes to container.innerHTML; give it a stand-in. */
-function docketHtml(list) {
+function docketHtml(list, emptyHtml) {
   const box = { innerHTML: "", classList: { add() {}, remove() {} } };
-  FMDocket.render(box, list);
+  FMDocket.render(box, list, emptyHtml);
   return box.innerHTML;
 }
 
@@ -220,7 +220,7 @@ fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")).forEach((file) => {
   if (/\bid="results"/.test(html)) {
     const lock = (html.match(/lockCategory:\s*"([^"]+)"/) || [])[1];
     const list = lock ? FM.byCategory(lock) : FM.sorted(FM.programmes);
-    html = fill(html, "results", docketHtml(list), file);
+    html = fill(html, "results", docketHtml(list, lock && !list.length ? FMDocket.NONE_YET : null), file);
   }
 
   const slug = (html.match(/<body data-programme="([^"]+)"/) || [])[1];

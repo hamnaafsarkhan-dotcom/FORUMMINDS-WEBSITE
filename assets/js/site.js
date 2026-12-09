@@ -196,15 +196,29 @@ var FMDocket = (function () {
     "</a>";
   }
 
+  /* Shown on a category page whose practice area has no programmes at all
+     (not merely none left after filtering). Used by programmes-render.js in
+     the browser and by tools/prerender.js, so both say the same thing. */
+  var NONE_YET =
+    '<div class="empty-state">' +
+      "<h3>No public sessions scheduled yet</h3>" +
+      "<p>We can arrange training in this area for your team: live online, " +
+      "in person or in-house. " +
+      '<a href="contact.html">Tell us what you need</a> and we will reply ' +
+      "within one business day.</p>" +
+    "</div>";
+
   return {
     row: row,
+    NONE_YET: NONE_YET,
 
-    /* Replace a container's contents with a docket of the given programmes. */
-    render: function (container, list) {
+    /* Replace a container's contents with a docket of the given programmes.
+       emptyHtml (optional) replaces the default "no match" message. */
+    render: function (container, list, emptyHtml) {
       if (!container) { return; }
 
       if (!list || !list.length) {
-        container.innerHTML =
+        container.innerHTML = emptyHtml ||
           '<div class="empty-state">' +
             "<h3>No programmes match those filters</h3>" +
             "<p>Clear a filter to widen the search, or " +

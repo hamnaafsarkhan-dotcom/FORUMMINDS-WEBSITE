@@ -118,11 +118,15 @@ var FMFilters = (function () {
   function apply(updateUrl) {
     var list = results();
 
-    FMDocket.render(els.mount, list);
+    /* A practice area with no programmes at all gets an enquiry message,
+       not "no programmes match those filters", and no format chips. */
+    var noneYet = state.lock && !FM.byCategory(state.lock).length;
+    if (noneYet && els.formatBar) { els.formatBar.parentNode.hidden = true; }
+    FMDocket.render(els.mount, list, noneYet ? FMDocket.NONE_YET : null);
     syncChips();
 
     if (els.counter) {
-      els.counter.textContent =
+      els.counter.textContent = noneYet ? "" :
         list.length + " programme" + (list.length === 1 ? "" : "s");
     }
 
