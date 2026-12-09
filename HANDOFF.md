@@ -960,9 +960,9 @@ All ten category pages have the full layout and are live on forumminds.com. Bran
 | Page | Text file in `tools/category-content/` | Hand edits in the HTML (not in the JSON) | Notes |
 |---|---|---|---|
 | HR | none (hand-built first) | whole page | Pattern the script copies |
-| Leadership | `leadership.json` || none recorded | |
-| Financial Management | `financial-management.json` || none recorded | |
-| Administration & Office Mgmt | `office-administration.json` || none recorded | FAQ 3 names AI-Ready Critical Thinking only |
+| Leadership | `leadership.json` | none recorded | |
+| Financial Management | `financial-management.json` | none recorded | |
+| Administration & Office Mgmt | `office-administration.json` | none recorded | FAQ 3 names AI-Ready Critical Thinking only |
 | AI | `ai.json` | "Who should attend" intro | |
 | Engineering & Technology | `engineering-tech.json` | "Who should attend" list | Says live online is possible |
 | Oil, Gas & Heavy Industries | `oil-gas.json` | none | Same programmes as Engineering: keep wording different |
