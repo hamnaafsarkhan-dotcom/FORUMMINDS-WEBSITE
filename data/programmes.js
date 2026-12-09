@@ -35,8 +35,8 @@
    ---------------------------------------------------------------------------
    - "venue"  : city venues below are proposed, not confirmed. Only the
                 "Live Online" entries are certain.
-   - "fee"    : "On request" on every programme except financial-modelling-ai
-                and executive-support-ai, which carry a real price. "On request" routes buyers to the
+   - "fee"    : "On request" on every programme except financial-modelling-ai,
+                executive-support-ai and piping-vibration, which carry a real price. "On request" routes buyers to the
                 enquiry form. When you set a real figure, also set the
                 "feeAmount"/"feeCurrency" pair so the page's structured data
                 can state the price (see that programme for the pattern).
@@ -177,21 +177,27 @@ const PROGRAMMES = [
     summary: "Connect workforce planning, capability building and HR analytics to business strategy, and learn to make the people case in the language the board uses."
   },
   {
+    /* 2027 edition, from Hamna's brochure (event code FM-PV-23), added
+       9 Dec 2026. Same page and slug as the earlier online run. The trainer
+       is deliberately kept confidential at Hamna's request: do not add the
+       trainer's name, photo, bio or company unless Hamna asks. */
     slug: "piping-vibration",
-    title: "Piping Vibration & Fatigue Integrity Management",
+    title: "Process Piping Vibration & Fatigue Management",
     category: ["engineering-tech", "oil-gas"],
-    startDate: "2026-12-07",
-    endDate: "2026-12-09",
+    startDate: "2027-03-22",
+    endDate: "2027-03-24",
     days: 3,
-    format: "online",
-    venue: "Live Online",
+    format: "onsite",
+    venue: "Hilton Hotel, Abu Dhabi, UAE",
     level: "Intermediate",
-    fee: "On request",
-    trainer: "Industry Expert",
-    country: "Online",
+    fee: "USD 3,295 per delegate",
+    feeAmount: 3295,
+    feeCurrency: "USD",
+    trainer: "Senior Industry Expert",
+    country: "United Arab Emirates",
     image: "assets/img/programmes/piping-vibration.jpg",
     url: "programme-piping-vibration.html",
-    summary: "Practical guidance on identifying, assessing and mitigating piping vibration and fatigue risks in process plants, following Energy Institute screening methodology."
+    summary: "A three-day masterclass on vibration-induced fatigue (VIFF), AIV and FIV in process piping: design, assessment and troubleshooting under Energy Institute guidelines."
   },
   {
     slug: "cultural-intelligence",
@@ -464,7 +470,7 @@ const FM = {
   /* Slugs whose venue is booked and can be stated as fact. Add to this list
      as venues are confirmed; the "proposed" qualifier disappears per
      programme, with no other change needed. */
-  CONFIRMED_VENUES: [],
+  CONFIRMED_VENUES: ["piping-vibration"], /* Hilton Abu Dhabi, from the FM-PV-23 brochure */
 
   /* Category names for a programme, e.g. "Engineering · Oil & Gas" */
   categoryNames: function (p) {

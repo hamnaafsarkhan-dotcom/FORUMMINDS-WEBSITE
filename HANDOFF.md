@@ -871,3 +871,11 @@ The three November programmes stay on their original dates: Elite Executive Assi
   schema change (e.g. a `sessions` array). Do not duplicate the block: the slug must be unique.
 
 **Internal files hidden (2026-12-09).** `HANDOFF.md`, `CLAUDE.md`, `register-handler.php`, `.htaccess` and `tools/` were publicly readable on forumminds.com because Netlify publishes the whole repo. `_redirects` now answers 404 for them (top of the file). Add any new internal file there.
+
+---
+
+## 16. Piping Vibration 2027 masterclass (2026-12-09)
+
+The `piping-vibration` programme was updated (same slug and page) to Hamna's 2027 brochure, event code FM-PV-23: **Process Piping Vibration & Fatigue Management** (VIFF, AIV & FIV under EI guidelines), 22–24 Mar 2027, in person at the Hilton Hotel, Abu Dhabi. USD 3,295 per delegate, USD 2,695 each when booking three or more (the group rate is page copy only, as with financial-modelling-ai). The page gained Session timings and Fees sections; the agenda follows the brochure. The venue is in `CONFIRMED_VENUES` because the brochure names it.
+
+**Trainer kept confidential at Hamna's request.** The brochure names the trainer; the site says only "Senior Industry Expert" / "Delivered by a senior industry expert". Do not add the name, photo, bio, company or any identifying detail unless Hamna asks.
