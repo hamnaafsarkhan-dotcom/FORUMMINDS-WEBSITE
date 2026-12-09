@@ -1,52 +1,44 @@
 /* ==========================================================================
    ForumMinds — programme-page.js
-   Powers the 9 programme detail pages.
+   Powers the programme detail pages (programme-*.html).
 
    The written content on those pages (overview, objectives, agenda) is real
-   HTML in the page itself, so it is indexable and readable without
-   JavaScript. Everything factual that also appears elsewhere on the site —
-   dates, duration, format, venue, level, fee — is injected from
-   data/programmes.js instead, so a detail page can never disagree with the
-   calendar or the catalogue.
+   HTML in the page itself. Everything factual that also appears elsewhere on
+   the site (dates, duration, format, venue, level, fee, related programmes,
+   Course structured data) comes from data/programmes.js, so a detail page
+   can never disagree with the calendar or the catalogue.
+
+   TWO PLACES USE THE BUILDERS BELOW
+   1. tools/prerender.js runs them in Node and writes the result into each
+      page's HTML, so search engines and AI tools that don't run JavaScript
+      still see the dates, venue, price and Course data (SEO pass, Dec 2026).
+   2. This file runs them again in the browser and redraws the same blocks,
+      so the page is always right even if prerender was not re-run.
+   Keep the builders free of `document` so both can use them.
 
    The page identifies itself with:  <body data-programme="piping-vibration">
    ========================================================================== */
 
-(function () {
+var FMProgrammePage = (function () {
   "use strict";
 
-  var slug = document.body.getAttribute("data-programme");
-  if (!slug || typeof FM === "undefined") { return; }
-
-  var p = FM.find(slug);
-
-  if (!p) {
-    /* The slug in the page does not match anything in programmes.js. Say so
-       loudly in the console rather than silently rendering a broken page. */
-    if (window.console) {
-      console.error('programme-page.js: no programme with slug "' + slug +
-                    '" in data/programmes.js');
-    }
-    return;
+  function fmtName(p) {
+    var fmt = FM.format(p.format);
+    return fmt ? fmt.name : p.format;
   }
 
-  var fmt = FM.format(p.format);
-  var fmtName = fmt ? fmt.name : p.format;
-
   /* ------------------------------------------------------------------------
-     Hero meta line
+     Hero meta line: "7–9 Dec 2026 · 3 days · Live Online · Intermediate"
      ------------------------------------------------------------------------ */
-  var meta = document.getElementById("prog-meta");
-
-  if (meta) {
+  function metaHtml(p) {
     var bits = [
       FM.dateRange(p),
       p.days + " day" + (p.days === 1 ? "" : "s"),
-      fmtName,
+      fmtName(p),
       FM.venueLabel(p),   /* null when it would just repeat the format */
       p.level
     ];
-    meta.innerHTML = bits.filter(Boolean).map(function (b) {
+    return bits.filter(Boolean).map(function (b) {
       return "<span>" + FM.esc(b) + "</span>";
     }).join("");
   }
@@ -54,9 +46,7 @@
   /* ------------------------------------------------------------------------
      Enrolment panel
      ------------------------------------------------------------------------ */
-  var enrol = document.getElementById("enrol");
-
-  if (enrol) {
+  function enrolHtml(p) {
     var venue = FM.venueLabel(p);
 
     /* City venues are proposals, not bookings — say so where the venue is
@@ -67,7 +57,7 @@
     var spec = [
       ["Dates", FM.dateRange(p)],
       ["Duration", p.days + " day" + (p.days === 1 ? "" : "s")],
-      ["Format", fmtName],
+      ["Format", fmtName(p)],
       /* Venue is dropped when it only repeats the format, e.g. Live Online */
       venue ? ["Venue", venueText] : null,
       ["Level", p.level],
@@ -75,8 +65,7 @@
       ["Fee", p.fee]
     ].filter(Boolean);
 
-    enrol.innerHTML =
-      '<div class="enrol__head">' +
+    return '<div class="enrol__head">' +
         '<span class="eyebrow">' +
           (p.startDate ? "Next session" : "Available on request") + "</span>" +
         '<span class="enrol__dates">' + FM.esc(FM.dateRange(p)) + "</span>" +
@@ -104,11 +93,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Related programmes — same practice area, this one excluded
+     Related programmes: same practice area, this one excluded, max 4
      ------------------------------------------------------------------------ */
-  var related = document.getElementById("related");
-
-  if (related) {
+  function related(p) {
     var siblings = [];
     var seen = {};
 
@@ -127,89 +114,129 @@
       siblings = FM.upcoming(3).filter(function (o) { return o.slug !== p.slug; });
     }
 
-    FMDocket.render(related, FM.sorted(siblings).slice(0, 4));
+    return FM.sorted(siblings).slice(0, 4);
   }
 
   /* ------------------------------------------------------------------------
-     Page title: deliberately NOT changed here any more (SEO pass, Dec 2026).
-     This used to replace the <title> with "programme name — dates —
-     ForumMinds". Google indexes the title after JavaScript runs, so that
-     replacement hid the search-focused <title> written in the HTML (e.g.
-     "Executive Assistant Training Course, Dubai — ForumMinds") behind a long
-     programme name. Dates are still on the page and in the Course data below.
-     ------------------------------------------------------------------------ */
-
-  /* ------------------------------------------------------------------------
-     Course structured data
-
-     Built from programmes.js rather than written into each page, for the same
-     reason the facts above are: a hand-maintained copy would eventually
-     disagree with the calendar. Google reads JSON-LD that JavaScript injects.
+     Course structured data (schema.org JSON-LD)
 
      `offers` is emitted only for a programme carrying the machine-readable
      feeAmount/feeCurrency pair. One still priced "On request" gets no offers
      block at all — a price field with no price in it is worse than no price
-     field. `location` names the city only, since the venue is proposed
-     rather than booked (see FM.venueIsProposed).
+     field. `location` names the venue as written in programmes.js.
+
+     URLs use the short address (no ".html"), to match the canonical tag and
+     sitemap.xml.
      ------------------------------------------------------------------------ */
-  var course = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": p.title,
-    "description": p.summary,
-    /* The short address (no ".html"), to match the page's canonical tag and
-       sitemap.xml. Netlify serves every page at both forms; Google should only
-       ever be told about one. */
-    "url": "https://forumminds.com/" + (p.url || "register.html").replace(/\.html$/, ""),
-    "provider": {
-      "@type": "Organization",
-      "name": "ForumMinds",
-      "url": "https://forumminds.com/"
-    },
-    "educationalLevel": p.level,
-    "inLanguage": "en"
-  };
-
-  if (p.image) {
-    course.image = "https://forumminds.com/" + p.image;
-  }
-
-  /* See the note above: guarded on the pair, so adding a real price to a
-     programme is the only thing needed to make its structured data state it. */
-  if (typeof p.feeAmount === "number" && p.feeCurrency) {
-    course.offers = {
-      "@type": "Offer",
-      "price": p.feeAmount,
-      "priceCurrency": p.feeCurrency,
-      "category": "Paid",
-      "url": "https://forumminds.com/register?programme=" +
-             encodeURIComponent(p.slug)
-    };
-  }
-
-  if (p.startDate) {
-    var mode = p.format === "online" ? "online"
-             : p.format === "in-house" ? "onsite"
-             : "onsite";
-
-    var instance = {
-      "@type": "CourseInstance",
-      "courseMode": mode,
-      "startDate": p.startDate,
-      "endDate": p.endDate || p.startDate,
-      "courseWorkload": "P" + p.days + "D"
+  function courseData(p) {
+    var course = {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": p.title,
+      "description": p.summary,
+      "url": "https://forumminds.com/" + (p.url || "register.html").replace(/\.html$/, ""),
+      "provider": {
+        "@type": "Organization",
+        "name": "ForumMinds",
+        "url": "https://forumminds.com/"
+      },
+      "educationalLevel": p.level,
+      "inLanguage": "en"
     };
 
-    var where = FM.venueLabel(p);
-    if (where) {
-      instance.location = { "@type": "Place", "name": where };
+    if (p.image) {
+      course.image = "https://forumminds.com/" + p.image;
     }
 
-    course.hasCourseInstance = instance;
+    if (typeof p.feeAmount === "number" && p.feeCurrency) {
+      course.offers = {
+        "@type": "Offer",
+        "price": p.feeAmount,
+        "priceCurrency": p.feeCurrency,
+        "category": "Paid",
+        "url": "https://forumminds.com/register?programme=" +
+               encodeURIComponent(p.slug)
+      };
+    }
+
+    if (p.startDate) {
+      var mode = p.format === "online" ? "online" : "onsite";
+
+      var instance = {
+        "@type": "CourseInstance",
+        "courseMode": mode,
+        "startDate": p.startDate,
+        "endDate": p.endDate || p.startDate,
+        "courseWorkload": "P" + p.days + "D"
+      };
+
+      var where = FM.venueLabel(p);
+      if (where) {
+        instance.location = { "@type": "Place", "name": where };
+      }
+
+      course.hasCourseInstance = instance;
+    }
+
+    return course;
   }
 
-  var ld = document.createElement("script");
-  ld.type = "application/ld+json";
-  ld.textContent = JSON.stringify(course, null, 2);
-  document.head.appendChild(ld);
+  return {
+    metaHtml: metaHtml,
+    enrolHtml: enrolHtml,
+    related: related,
+    courseData: courseData
+  };
+})();
+
+
+/* ==========================================================================
+   In the browser: redraw the blocks from the same builders.
+   Skipped in Node (tools/prerender.js has no document).
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  if (typeof document === "undefined" || typeof FM === "undefined") { return; }
+
+  var slug = document.body.getAttribute("data-programme");
+  if (!slug) { return; }
+
+  var p = FM.find(slug);
+
+  if (!p) {
+    /* The slug in the page does not match anything in programmes.js. Say so
+       loudly in the console rather than silently rendering a broken page. */
+    if (window.console) {
+      console.error('programme-page.js: no programme with slug "' + slug +
+                    '" in data/programmes.js');
+    }
+    return;
+  }
+
+  var meta = document.getElementById("prog-meta");
+  if (meta) { meta.innerHTML = FMProgrammePage.metaHtml(p); }
+
+  var enrol = document.getElementById("enrol");
+  if (enrol) { enrol.innerHTML = FMProgrammePage.enrolHtml(p); }
+
+  var related = document.getElementById("related");
+  if (related) { FMDocket.render(related, FMProgrammePage.related(p)); }
+
+  /* Page title: deliberately NOT changed here (SEO pass, Dec 2026). Google
+     indexes the title after JavaScript runs, so replacing it hid the
+     search-focused <title> written in the HTML. */
+
+  /* Course data: prerender writes it into the page as
+     <script type="application/ld+json" id="course-ld">. Refresh that one
+     rather than adding a second copy; create it only if it is missing. */
+  var json = JSON.stringify(FMProgrammePage.courseData(p), null, 2);
+  var ld = document.getElementById("course-ld");
+  if (!ld) {
+    ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "course-ld";
+    document.head.appendChild(ld);
+  }
+  if (ld.textContent !== json) { ld.textContent = json; }
 })();
