@@ -5532,3 +5532,32 @@ a.lw__card { cursor: pointer; }
 .post-card__title { font-size: var(--t-h3); margin-top: 0.6rem; }
 .post-card p { margin-top: 0.6rem; color: var(--slate); }
 .post-card .link-arw { margin-top: 1rem; display: inline-flex; }
+
+/* ==========================================================================
+   INDUSTRIES (home page "Built for operating businesses")
+   Text + chips left, photo right. The photo is band-texture.jpg, the image
+   the removed closing CTA used. It is a 612x408 source, so the column is
+   kept to about 28rem wide to avoid visible upscaling.
+   ========================================================================== */
+.industries__grid { display: grid; gap: 2.5rem; align-items: center; }
+.industries__media {
+  position: relative;
+  min-height: 18rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -28px rgba(11, 39, 53, 0.45);
+}
+.industries__img {
+  position: absolute; inset: 0;
+  background: url("../img/band-texture.jpg") 58% center / cover no-repeat;
+  transition: transform 650ms var(--ease);
+}
+.industries__media:hover .industries__img { transform: scale(1.03); }
+@media (min-width: 56rem) {
+  .industries__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 28rem); gap: 3.5rem; }
+  .industries__media { min-height: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industries__img { transition: none; }
+  .industries__media:hover .industries__img { transform: none; }
+}
