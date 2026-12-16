@@ -5561,3 +5561,99 @@ a.lw__card { cursor: pointer; }
   .industries__img { transition: none; }
   .industries__media:hover .industries__img { transform: none; }
 }
+
+/* ==========================================================================
+   WHY FORUMMINDS (LIGHT) — home page "Why Leading Organisations Choose
+   ForumMinds". Six photo cards on a light, warm field. Replaced the navy
+   bento (.why) on 2026-12-16. Three columns, two on tablets, one on phones.
+   ========================================================================== */
+.whyl {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, transparent 319px, rgba(201, 162, 39, 0.16) 320px, transparent 322px),
+    radial-gradient(circle at 0% 100%, transparent 259px, rgba(201, 162, 39, 0.12) 260px, transparent 262px),
+    radial-gradient(48rem 30rem at 85% 10%, var(--gold-tint), transparent 70%),
+    var(--white);
+}
+.whyl__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+}
+.whyl__card {
+  display: flex; flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(11, 27, 43, 0.04), 0 14px 34px -22px rgba(11, 27, 43, 0.28);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease);
+}
+.whyl__card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 2px 4px rgba(11, 27, 43, 0.05), 0 26px 48px -24px rgba(11, 27, 43, 0.38);
+}
+.whyl__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper);
+}
+.whyl__media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms var(--ease);
+}
+.whyl__media::after {   /* soft fade so the icon badge sits cleanly on the seam */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 35%;
+  background: linear-gradient(0deg, rgba(5, 32, 63, 0.28), transparent);
+  pointer-events: none;
+}
+.whyl__card:hover .whyl__media img { transform: scale(1.06); }
+.whyl__body {
+  position: relative;
+  display: flex; flex-direction: column;
+  flex: 1;
+  padding: 2.1rem 1.6rem 1.7rem;
+}
+.whyl__ico {
+  position: absolute; top: 0; left: 1.6rem;
+  transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--deep);
+  color: var(--gold-bright);
+  box-shadow: 0 10px 22px -10px rgba(5, 32, 63, 0.6);
+}
+.whyl__ico svg { width: 1.4rem; height: 1.4rem; }
+.whyl__body h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.whyl__body p { margin: 0; color: var(--slate); line-height: 1.6; }
+.whyl__go {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+.whyl__go svg { width: 1rem; height: 1rem; transition: transform 250ms var(--ease); }
+.whyl__go:hover svg { transform: translateX(4px); }
+@media (max-width: 62rem) {
+  .whyl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .whyl__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whyl__card, .whyl__media img { transition: none; }
+  .whyl__card:hover { transform: none; }
+  .whyl__card:hover .whyl__media img { transform: none; }
+}
