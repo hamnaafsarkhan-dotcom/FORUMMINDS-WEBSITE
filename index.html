@@ -234,59 +234,73 @@
   </section>
 
   <!-- ============================ CHALLENGES ============================
-       Leads with the business problem rather than the service name. Clients
-       arrive with a symptom, not a category, so the symptom comes first.
+       "What companies come to us for". Four common requests, each linked to
+       a real programme on the site that answers it, with that programme's
+       photo. Rewritten and redesigned 2026-12-16 at the owner's request
+       (plainer wording, light background, photos). Reuses the .whyl__card
+       styles from WHY FORUMMINDS (LIGHT) in main.css, plus .chal2 there.
+       If a linked programme is retired, point its card at another one.
        ===================================================================== -->
-  <section class="section section--dark">
+  <section class="section chal2">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="eyebrow">Challenges</span>
-        <h2>What clients bring us</h2>
-        <p class="measure">
-          Nobody commissions training for its own sake. These are the four situations
-          behind most of the work we are asked to do.
-        </p>
+        <h2>What companies come to us for</h2>
+        <p class="measure">Most requests we get fall into one of four areas.</p>
       </div>
 
-      <div class="grid grid--4">
-        <a class="chal-card" href="category-oil-gas.html">
-          <span class="chal-card__n">01</span>
-          <h3>The experienced people are leaving</h3>
-          <p>
-            Two decades of plant knowledge walks out with a retirement, and the
-            engineers behind them have never seen the failure modes first-hand.
-          </p>
-          <span class="chal-card__go">Technical capability <span class="arw" aria-hidden="true">&rarr;</span></span>
+      <div class="whyl__grid chal2__grid">
+        <a class="whyl__card chal2__card reveal" href="programme-piping-vibration.html" style="transition-delay:0.00s">
+          <div class="whyl__media">
+            <img src="assets/img/programmes/piping-vibration.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="whyl__body">
+            <h3>Senior engineers are retiring</h3>
+            <p>Pass hands-on plant experience to younger engineers before it leaves with them.</p>
+            <span class="chal2__prog">
+              <span class="chal2__prog-l">Programme</span>
+              <span class="chal2__prog-t">Process Piping Vibration &amp; Fatigue Management <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </div>
         </a>
-
-        <a class="chal-card" href="category-ai.html">
-          <span class="chal-card__n">02</span>
-          <h3>AI arrived before the skills did</h3>
-          <p>
-            The tools are already in the building. What is missing is the judgement to
-            know which outputs to trust and which to throw away.
-          </p>
-          <span class="chal-card__go">AI readiness <span class="arw" aria-hidden="true">&rarr;</span></span>
+        <a class="whyl__card chal2__card reveal" href="programme-excel-beyond-basics.html" style="transition-delay:0.07s">
+          <div class="whyl__media">
+            <img src="assets/img/programmes/excel-beyond-basics.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="whyl__body">
+            <h3>Teams have AI tools but don&rsquo;t use them well</h3>
+            <p>Practical training on using AI in daily work, and on knowing when to check its answers.</p>
+            <span class="chal2__prog">
+              <span class="chal2__prog-l">Programme</span>
+              <span class="chal2__prog-t">Excel Beyond the Basics: Modern Tools, Analysis &amp; AI <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </div>
         </a>
-
-        <a class="chal-card" href="category-engineering-tech.html">
-          <span class="chal-card__n">03</span>
-          <h3>Unplanned downtime keeps winning</h3>
-          <p>
-            Maintenance runs to a calendar rather than to condition, and the same
-            equipment keeps failing between scheduled interventions.
-          </p>
-          <span class="chal-card__go">Reliability <span class="arw" aria-hidden="true">&rarr;</span></span>
+        <a class="whyl__card chal2__card reveal" href="programme-maintenance-scheduling.html" style="transition-delay:0.14s">
+          <div class="whyl__media">
+            <img src="assets/img/programmes/maintenance-scheduling.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="whyl__body">
+            <h3>Equipment keeps breaking down</h3>
+            <p>Move maintenance from fixed calendars to planning based on real equipment data.</p>
+            <span class="chal2__prog">
+              <span class="chal2__prog-l">Programme</span>
+              <span class="chal2__prog-t">Maintenance Scheduling using Big Data, IoT &amp; Agent-Based Simulation <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </div>
         </a>
-
-        <a class="chal-card" href="category-leadership.html">
-          <span class="chal-card__n">04</span>
-          <h3>Managers were promoted, not developed</h3>
-          <p>
-            Strong technical performers now run multinational teams, with no
-            preparation for leading people who do not share their assumptions.
-          </p>
-          <span class="chal-card__go">Leadership <span class="arw" aria-hidden="true">&rarr;</span></span>
+        <a class="whyl__card chal2__card reveal" href="programme-cultural-intelligence.html" style="transition-delay:0.21s">
+          <div class="whyl__media">
+            <img src="assets/img/programmes/cultural-intelligence.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="whyl__body">
+            <h3>New managers lead mixed teams</h3>
+            <p>Help newly promoted managers lead people from many nationalities and working styles.</p>
+            <span class="chal2__prog">
+              <span class="chal2__prog-l">Programme</span>
+              <span class="chal2__prog-t">Cultural Intelligence for Global Leaders Masterclass <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </div>
         </a>
       </div>
     </div>

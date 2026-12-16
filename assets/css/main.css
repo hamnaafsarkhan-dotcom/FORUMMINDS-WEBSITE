@@ -5657,3 +5657,35 @@ a.lw__card { cursor: pointer; }
   .whyl__card:hover { transform: none; }
   .whyl__card:hover .whyl__media img { transform: none; }
 }
+
+/* ==========================================================================
+   CHALLENGES (home page "What companies come to us for"). Four linked photo
+   cards built on .whyl__card. Paper background so it reads apart from the
+   white Why section that follows it.
+   ========================================================================== */
+.chal2 { background: var(--paper); }
+.chal2__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chal2__card { color: inherit; text-decoration: none; }
+.chal2__card .whyl__body { padding-top: 1.4rem; }
+.chal2__card .whyl__body h3 { margin-top: 0; font-size: 1.2rem; }
+.chal2__prog {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  transform: translateY(0.6rem);
+}
+.chal2__card p { margin-bottom: 1.4rem; }
+.chal2__prog-l {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold);
+}
+.chal2__prog-t { font-size: 0.9rem; font-weight: 600; color: var(--accent); line-height: 1.4; }
+.chal2__card:hover .chal2__prog-t { text-decoration: underline; text-underline-offset: 3px; }
+.chal2__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 62rem) {
+  .chal2__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .chal2__grid { grid-template-columns: 1fr; }
+}
