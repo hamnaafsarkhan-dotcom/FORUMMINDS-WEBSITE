@@ -2822,6 +2822,18 @@ a.lw__card { cursor: pointer; }
   .up__f-img { background-image: url("../img/upcoming-feature.jpg"); }
 }
 .up.is-in .up__f-img { opacity: 1; transform: scale(1); }
+/* Programme photos (set inline by upcoming.js) are landscape stock shots,
+   so centre them rather than using the trainer photo's 62% crop. .is-new
+   fades the photo in when a hover swaps the programme. */
+.up__f-img--prog { background-position: center; }
+.up.is-in .up__f-img.is-new { animation: upImgIn 600ms var(--ease) both; }
+@keyframes upImgIn {
+  from { opacity: 0; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .up.is-in .up__f-img.is-new { animation: none; }
+}
 /* Fades the photo into the card. The card is navy now, so this veil is navy
    too — the white version it replaced would have laid a pale haze across a
    dark panel. */

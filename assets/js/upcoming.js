@@ -161,10 +161,28 @@
       "</a>" +
     "</div>" +
     '<div class="up__f-media">' +
-      '<div class="up__f-img" role="img" aria-label="A trainer presenting to a room of professionals"></div>' +
+      mediaHtml(p) +
       '<span class="up__f-veil" aria-hidden="true"></span>' +
     "</div>";
   }
+
+  /* Each programme's own photo (its "image" in data/programmes.js), so the
+     picture changes with the programme on hover. A programme with no image
+     keeps the general trainer photo that main.css sets on .up__f-img. */
+  function mediaHtml(p) {
+    if (!p.image) {
+      return '<div class="up__f-img" role="img" aria-label="A trainer presenting to a room of professionals"></div>';
+    }
+    return '<div class="up__f-img up__f-img--prog" role="img" aria-label="' +
+      FM.esc("Photo for " + p.title) + '" style="background-image:url(\'' +
+      FM.esc(p.image) + '\')"></div>';
+  }
+
+  /* Fetch the timeline programmes' photos up front so a hover never waits
+     on a download and flashes an empty panel. */
+  shown.forEach(function (x) {
+    if (x.image) { var im = new Image(); im.src = x.image; }
+  });
 
   var featureEl = root.querySelector("[data-up-feature]");
 
@@ -244,6 +262,8 @@
       body.classList.add("is-swapping");
       window.setTimeout(function () {
         setFeature(p, isNext);
+        var img = featureEl.querySelector(".up__f-img");
+        if (img) img.classList.add("is-new");
         markIn();
       }, 200);
     }
