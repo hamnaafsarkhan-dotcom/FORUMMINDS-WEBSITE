@@ -562,53 +562,6 @@
     </div>
   </section>
 
-  <!-- ============================ LOGO WALL ============================
-       Two marquee rows of client logos on a light field, then counted
-       metrics. Everything inside .lw__wall and .lw__stats is rendered by
-       assets/js/logo-wall.js from the LOGOS and STATS arrays at the top of
-       that file — those two arrays are the only things to edit.
-
-       The SVGs are used exactly as supplied: no recolouring, filtering or
-       cropping. Only per-logo display height is set, and only because the
-       artwork ranges from a 6.3:1 wordmark to a 1:1 roundel.
-
-       The metrics are NOT derived from site data, unlike every schedule
-       figure on this page. See the note above STATS.
-
-       The wall sits outside .wrap so the rows run edge to edge; the header
-       and metrics stay in .wrap and align with the rest of the page.
-       ==================================================================== -->
-  <section class="section lw" id="logo-wall" aria-labelledby="lw-title">
-    <div class="lw__field" data-lw-field aria-hidden="true"></div>
-    <span class="lw__glow lw__glow--a" aria-hidden="true"></span>
-    <span class="lw__glow lw__glow--b" aria-hidden="true"></span>
-
-    <div class="wrap">
-      <div class="sec-head lw__head">
-        <span class="eyebrow">Trusted worldwide</span>
-        <h2 id="lw-title">Trusted by Leading Organisations</h2>
-        <p class="measure">
-          Global organisations across the Middle East trust ForumMinds to deliver
-          executive development, technical capability, and corporate learning
-          programmes.
-        </p>
-      </div>
-    </div>
-
-    <div class="lw__wall" data-lw-wall></div>
-
-    <div class="wrap">
-      <!-- Same figures as STATS in assets/js/logo-wall.js, written here too so search
-           engines and AI tools that do not run JavaScript can read them. Edit both. -->
-      <ul class="lw__stats" data-lw-stats>
-        <li class="lw__stat"><span class="lw__stat-n" data-n="350" data-suffix="+">350+</span><span class="lw__stat-l">Corporate Clients</span></li>
-        <li class="lw__stat"><span class="lw__stat-n" data-n="48" data-suffix="">48</span><span class="lw__stat-l">Countries Served</span></li>
-        <li class="lw__stat"><span class="lw__stat-n" data-n="150" data-suffix="+">150+</span><span class="lw__stat-l">Expert Trainers</span></li>
-        <li class="lw__stat"><span class="lw__stat-n" data-n="10" data-suffix="+">10+</span><span class="lw__stat-l">Years of Experience</span></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ============================ FORMATS ============================
        Three delivery panels. They share the row until one is hovered, at
        which point it takes ~47% and the other two give up the difference.
@@ -1002,7 +955,6 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/stats.js"></script>
 <script src="assets/js/why.js"></script>
-<script src="assets/js/logo-wall.js"></script>
 <script src="assets/js/delivery.js"></script>
 <script src="assets/js/journey.js"></script>
 <script src="assets/js/upcoming.js"></script>
