@@ -10,8 +10,13 @@ rerun this script after editing the shared header or footer.
 
 Each JSON file holds one approved article: slug, title_tag, h1,
 meta_description, eyebrow, date (YYYY-MM-DD, the publish date), read_minutes,
-lede, body_html, cta_heading, cta_text. Pages are written again on every run,
-so edit the JSON, never the generated insights-*.html files.
+lede, body_html, cta_heading, cta_text, and optionally "image" (a path such as
+assets/img/insights/<slug>.jpg; without it the card gets a branded cover).
+Pages are written again on every run, so edit the JSON, never the generated
+insights-*.html files.
+
+Also writes the homepage "Latest insights" cards (the newest three articles)
+into index.html, between <!-- INSIGHTS:START --> and <!-- INSIGHTS:END -->.
 """
 import datetime
 import glob
@@ -196,7 +201,7 @@ for a in articles:
 cards = "\n".join(f"""        <a class="post-card" href="insights-{a['slug']}.html">
           <span class="post-card__meta"><span class="post-card__tag">{esc(a['eyebrow'])}</span> <time datetime="{a['date']}">{nice_date(a['date'])}</time> &middot; {a['read_minutes']} min read</span>
           <h2 class="post-card__title">{esc(a['h1'])}</h2>
-          <p>{esc(a['lede'])}</p>
+          <p>{a['lede']}</p>
           <span class="link-arw">Read the article <span class="arw" aria-hidden="true">&rarr;</span></span>
         </a>""" for a in articles)
 
@@ -239,5 +244,39 @@ list_body = f"""{HEADER}
 {cta("Not sure where to start?", "Tell us what your team needs and we'll recommend a programme and format that fits.")}
 </main>"""
 write("insights.html", head(list_title, list_desc, SITE + "insights", "website", list_ld) + list_body + tail())
+
+# ---- Homepage "Latest insights" (index.html) ----
+BOOK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M3 6.5h7.5a2.5 2.5 0 0 1 2.5 2.5v10a2 2 0 0 0-2-2H3z"/>'
+            '<path d="M21 6.5h-7.5A2.5 2.5 0 0 0 11 9v10a2 2 0 0 1 2-2h8z"/></svg>')
+
+
+def home_card(a, i):
+    if a.get("image"):
+        cover = (f'<div class="ins3__cover ins3__cover--photo"><img src="{esc(a["image"])}" alt="" '
+                 f'loading="lazy" decoding="async"></div>')
+    else:
+        cover = (f'<div class="ins3__cover ins3__cover--{i % 3 + 1}" aria-hidden="true">'
+                 f'<span class="ins3__cover-ico">{BOOK_SVG}</span>'
+                 f'<span class="ins3__cover-tag">{esc(a["eyebrow"])}</span></div>')
+    return f"""        <a class="ins3__card reveal" href="insights-{a['slug']}.html" style="transition-delay:{i * 0.08:.2f}s">
+          {cover}
+          <div class="ins3__body">
+            <span class="ins3__meta"><time datetime="{a['date']}">{nice_date(a['date'])}</time> &middot; {a['read_minutes']} min read</span>
+            <h3>{esc(a['h1'])}</h3>
+            <p>{a['lede']}</p>
+            <span class="ins3__go">Read article <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>"""
+
+
+index = read("index.html")
+m = re.search(r"<!-- INSIGHTS:START -->.*?<!-- INSIGHTS:END -->", index, re.S)
+if m:
+    block = ("<!-- INSIGHTS:START -->\n" + "\n".join(home_card(a, i) for i, a in enumerate(articles[:3]))
+             + "\n<!-- INSIGHTS:END -->")
+    write("index.html", index[:m.start()] + block + index[m.end():])
+    print("Updated the homepage Latest insights cards.")
 
 print(f"Wrote insights.html and {len(articles)} article page(s).")

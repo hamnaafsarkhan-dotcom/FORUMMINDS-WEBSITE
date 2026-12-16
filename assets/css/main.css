@@ -5791,3 +5791,105 @@ a.lw__card { cursor: pointer; }
   .fmt3__card, .fmt3__media img { transition: none; }
   .fmt3__card:hover, .fmt3__card:hover .fmt3__media img { transform: none; }
 }
+
+/* ==========================================================================
+   LATEST INSIGHTS — home page. Three article cards written into index.html
+   by tools/insightsbuild.py. Articles without an "image" get a branded cover
+   (three colourways, cycled); add "image" to the article JSON for a photo.
+   ========================================================================== */
+.ins3 { background: var(--paper); }
+.ins3__head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1.5rem; flex-wrap: wrap;
+}
+.ins3__head .sec-head { margin-bottom: 0; }
+.ins3__grid {
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+}
+.ins3__card {
+  display: flex; flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: inherit; text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11, 27, 43, 0.04), 0 14px 34px -22px rgba(11, 27, 43, 0.28);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease);
+}
+.ins3__card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 2px 4px rgba(11, 27, 43, 0.05), 0 26px 48px -24px rgba(11, 27, 43, 0.38);
+}
+.ins3__card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ins3__cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1.4rem 1.5rem;
+  color: var(--white);
+}
+.ins3__cover::before {   /* gold rings, echoing the rest of the site */
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 105% -10%, transparent 109px, rgba(232, 194, 90, 0.45) 110px, transparent 112px),
+    radial-gradient(circle at 105% -10%, transparent 159px, rgba(232, 194, 90, 0.25) 160px, transparent 162px),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 18px 18px;
+  transition: transform 700ms var(--ease);
+}
+.ins3__card:hover .ins3__cover::before { transform: scale(1.06); }
+.ins3__cover--1 { background: linear-gradient(140deg, #0B2C52 0%, #05203F 70%); }
+.ins3__cover--2 { background: linear-gradient(140deg, #2F6283 0%, #14395F 75%); }
+.ins3__cover--3 { background: linear-gradient(140deg, #B88E1E 0%, #7A5C10 80%); }
+.ins3__cover--photo { padding: 0; }
+.ins3__cover--photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease); }
+.ins3__card:hover .ins3__cover--photo img { transform: scale(1.06); }
+.ins3__cover-ico {
+  position: relative;
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--gold-bright);
+}
+.ins3__cover--3 .ins3__cover-ico { color: var(--white); }
+.ins3__cover-ico svg { width: 1.5rem; height: 1.5rem; }
+.ins3__cover-tag {
+  position: relative;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+.ins3__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.6rem; }
+.ins3__meta { font-size: 0.82rem; color: var(--slate-soft); }
+.ins3__tag {
+  display: inline-block; margin-right: 0.35rem;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem;
+  color: var(--gold);
+}
+.ins3__body h3 {
+  margin: 0.55rem 0 0.55rem;
+  font-family: var(--display);
+  font-size: 1.3rem; line-height: 1.3;
+  color: var(--ink);
+}
+.ins3__body p {
+  margin: 0 0 1.2rem;
+  color: var(--slate); line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ins3__go { margin-top: auto; font-weight: 600; color: var(--accent); }
+.ins3__card:hover .ins3__go { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 62rem) {
+  .ins3__grid { grid-template-columns: 1fr; max-width: 36rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ins3__card, .ins3__cover::before, .ins3__cover--photo img { transition: none; }
+  .ins3__card:hover, .ins3__card:hover .ins3__cover::before, .ins3__card:hover .ins3__cover--photo img { transform: none; }
+}

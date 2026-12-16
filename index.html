@@ -614,43 +614,54 @@
     </div>
   </section>
 
-  <!-- ============================ INDUSTRIES ============================ -->
-  <!-- Text and industry chips on the left, the trainer photo (the one the
-       removed "Ready to Build Stronger Teams?" panel used) on the right.
-       Styles: .industries in main.css. Stacks on narrow screens. -->
-  <section class="section industries">
-    <div class="wrap industries__grid">
-      <div class="industries__text">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Who we work with</span>
-        <h2>Built for operating businesses</h2>
-        <p class="measure">
-          Our delegates come from organisations where training has to pay for itself —
-          process plants, contractors, banks, logistics operators and government-linked
-          entities across the GCC and wider region.
-        </p>
+  <!-- ============================ LATEST INSIGHTS ============================
+       Replaced the "Built for operating businesses" industry tags on 2026-12-16
+       at the owner's request. The three cards between the INSIGHTS markers are
+       WRITTEN BY tools/insightsbuild.py (newest three articles from
+       tools/insights-content/*.json) — don't edit them by hand; rerun the
+       script after adding an article. Styles: LATEST INSIGHTS in main.css.
+       ======================================================================== -->
+  <section class="section ins3" aria-labelledby="ins3-title">
+    <div class="wrap">
+      <div class="ins3__head reveal">
+        <div class="sec-head">
+          <span class="eyebrow">Insights</span>
+          <h2 id="ins3-title">Latest insights</h2>
+          <p class="measure">Practical articles for HR and L&amp;D managers in the UAE and the GCC.</p>
+        </div>
+        <a class="link-arw" href="insights.html">View all articles <span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
 
-      <ul class="chip-list reveal">
-        <li>Oil &amp; Gas</li>
-        <li>Petrochemical &amp; Refining</li>
-        <li>LNG</li>
-        <li>Power Generation</li>
-        <li>Chemical Processing</li>
-        <li>Mining &amp; Metals</li>
-        <li>Construction &amp; Contracting</li>
-        <li>Banking &amp; Financial Services</li>
-        <li>Logistics &amp; Ports</li>
-        <li>Manufacturing</li>
-        <li>Telecommunications</li>
-        <li>Government &amp; Public Sector</li>
-        <li>Healthcare</li>
-        <li>Aviation</li>
-      </ul>
-      </div>
-      <div class="industries__media reveal">
-        <div class="industries__img" role="img"
-             aria-label="A trainer presenting to a room of professionals"></div>
+      <div class="ins3__grid">
+<!-- INSIGHTS:START -->
+        <a class="ins3__card reveal" href="insights-corporate-training-trends-uae-2027.html" style="transition-delay:0.00s">
+          <div class="ins3__cover ins3__cover--1" aria-hidden="true"><span class="ins3__cover-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h7.5a2.5 2.5 0 0 1 2.5 2.5v10a2 2 0 0 0-2-2H3z"/><path d="M21 6.5h-7.5A2.5 2.5 0 0 0 11 9v10a2 2 0 0 1 2-2h8z"/></svg></span><span class="ins3__cover-tag">Training trends</span></div>
+          <div class="ins3__body">
+            <span class="ins3__meta"><time datetime="2026-12-16">16 December 2026</time> &middot; 6 min read</span>
+            <h3>5 Training Topics UAE Companies Are Investing In for 2027</h3>
+            <p>Training budgets in the UAE are being watched more closely than ever. These are the five areas where companies are putting their training budgets in 2027, plus the delivery format that works best for each.</p>
+            <span class="ins3__go">Read article <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="ins3__card reveal" href="insights-online-vs-onsite-training-uae.html" style="transition-delay:0.08s">
+          <div class="ins3__cover ins3__cover--2" aria-hidden="true"><span class="ins3__cover-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h7.5a2.5 2.5 0 0 1 2.5 2.5v10a2 2 0 0 0-2-2H3z"/><path d="M21 6.5h-7.5A2.5 2.5 0 0 0 11 9v10a2 2 0 0 1 2-2h8z"/></svg></span><span class="ins3__cover-tag">Training formats</span></div>
+          <div class="ins3__body">
+            <span class="ins3__meta"><time datetime="2026-12-16">16 December 2026</time> &middot; 6 min read</span>
+            <h3>Online vs Onsite Training: Which Is Right for Your Team?</h3>
+            <p>Should your team train online or in a room together? Both work well, for different goals. Here is how to choose, plus a logistics checklist if your team will travel for an onsite programme.</p>
+            <span class="ins3__go">Read article <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="ins3__card reveal" href="insights-corporate-training-cost-uae.html" style="transition-delay:0.16s">
+          <div class="ins3__cover ins3__cover--3" aria-hidden="true"><span class="ins3__cover-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h7.5a2.5 2.5 0 0 1 2.5 2.5v10a2 2 0 0 0-2-2H3z"/><path d="M21 6.5h-7.5A2.5 2.5 0 0 0 11 9v10a2 2 0 0 1 2-2h8z"/></svg></span><span class="ins3__cover-tag">Pricing guide</span></div>
+          <div class="ins3__body">
+            <span class="ins3__meta"><time datetime="2026-12-16">16 December 2026</time> &middot; 6 min read</span>
+            <h3>How Much Does Corporate Training Cost in the UAE?</h3>
+            <p>Pricing is the first question most HR and L&amp;D managers ask us. The honest answer is "it depends", so this guide explains exactly what it depends on, with real examples and a checklist for comparing quotes.</p>
+            <span class="ins3__go">Read article <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+<!-- INSIGHTS:END -->
       </div>
     </div>
   </section>
