@@ -31,6 +31,10 @@
 /courses/wordpress-for-beginners-master-wordpress-quickly        /programme-advanced-budgeting     301
 /courses/nutrition-masterclass-build-your-perfect-diet-meal-plan-2  /programme-cultural-intelligence  301
 
+# Old programme addresses seen in Search Console's 404 report (2026-12-16)
+/courses/ai-ready-critical-thinking   /programme-ai-ready-critical-thinking  301
+/advanced-budgeting-and-forecasting   /programme-advanced-budgeting          301
+
 # Any other old course page, and the old course list
 /courses/*                /programmes            301
 /courses                  /programmes            301
@@ -47,6 +51,20 @@
 /course-category/oil-gas/*                 /category-oil-gas                 301
 /course-category/supply-chain/*            /category-supply-chain            301
 /course-category/*                         /programmes                       301
+
+# Old WordPress blog categories (/category/..., not /course-category/...),
+# seen in Search Console on 2026-12-16 -> the matching category page
+/category/ai/*                         /category-ai                         301
+/category/contract-management/*        /category-contract-management        301
+/category/engineering-tech/*           /category-engineering-tech           301
+/category/esg/*                        /category-esg                        301
+/category/financial-management/*       /category-financial-management       301
+/category/hr/*                         /category-hr                         301
+/category/leadership/*                 /category-leadership                 301
+/category/office-administration/*      /category-office-administration      301
+/category/oil-gas/*                    /category-oil-gas                    301
+/category/supply-chain/*               /category-supply-chain               301
+/category/*                            /programmes                          301
 
 # Common WordPress pages
 /about-us                 /about                 301
