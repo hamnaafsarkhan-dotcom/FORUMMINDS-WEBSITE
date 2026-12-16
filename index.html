@@ -461,33 +461,16 @@
   </section>
 
   <!-- ============================ FORMATS ============================
-       Three delivery panels. They share the row until one is hovered, at
-       which point it takes ~47% and the other two give up the difference.
-       Styles in main.css (DELIVERY PANELS); the scroll entrance and the
-       cursor spotlight are in assets/js/delivery.js.
-
-       Content is static markup, not JS-rendered: these are the three
-       services, and they should be in the HTML for a crawler with no script.
-
-       .fmt-card is untouched — training-formats.html still uses it.
-
-       The small kicker above each title carries the site's own vocabulary
-       (Live online / In-person / In-house) so this section does not invent a
-       second name for each format, and the one-line summaries under the
-       titles are the same blurbs FORMATS uses in data/programmes.js.
-
-       ILLUSTRATIONS: the background artwork is line drawing, not photography.
-       There are no photographs of a virtual session, a classroom or a client
-       boardroom in this project, and the only two on the page are already the
-       hero and the closing CTA — reusing either here would repeat a section
-       this one is meant to look nothing like. Drop three files in and swap
-       each .dlv__art for an <img> to change that.
+       "Three ways to run it". Three always-open photo cards (redesigned
+       2026-12-16: the owner found the old hover-to-expand panels empty and
+       the text too small). Same words as before; the one-line summaries
+       match FORMATS in data/programmes.js. Styles: FORMATS (CARDS) at the
+       end of main.css. The old .dlv__* styles and assets/js/delivery.js
+       are no longer used by this page.
        ==================================================================== -->
-  <section class="section dlv" id="delivery" aria-labelledby="delivery-title">
-    <div class="dlv__field" aria-hidden="true"></div>
-
+  <section class="section fmt3" id="delivery" aria-labelledby="delivery-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="eyebrow">Delivery</span>
         <h2 id="delivery-title">Three ways to run it</h2>
         <p class="measure">
@@ -496,157 +479,80 @@
         </p>
       </div>
 
-      <div class="dlv__row">
-
-        <!-- ONLINE -->
-        <article class="dlv__panel dlv__panel--online">
-          <span class="dlv__art" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="12" width="48" height="32" rx="3"/>
-              <path d="M4 52h56M26 44l-2 8M38 44l2 8"/>
-              <circle cx="32" cy="28" r="10"/>
-              <path d="M22 28h20M32 18c3 3 4.5 6.5 4.5 10S35 34.9 32 38c-3-3.1-4.5-6.5-4.5-10S29 21 32 18z"/>
-            </svg>
-          </span>
-          <span class="dlv__spot" aria-hidden="true"></span>
-
-          <div class="dlv__inner">
-            <span class="dlv__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      <div class="fmt3__row">
+        <article class="fmt3__card fmt3__card--online reveal" style="transition-delay:0.00s">
+          <div class="fmt3__media">
+            <img src="assets/img/programmes/elite-executive-assistant.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+            <span class="fmt3__kicker">Live online</span>
+          </div>
+          <div class="fmt3__body">
+            <span class="fmt3__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                    stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2.5" y="4" width="19" height="13" rx="2"/>
                 <path d="M8 21h8M12 17v4"/>
                 <path d="m10 8.5 4 2.5-4 2.5z"/>
-              </svg>
-            </span>
-
-            <span class="dlv__kicker">Live online</span>
+              </svg></span>
             <h3>Online</h3>
-            <p class="dlv__lead">Instructor-led over video, same content, no travel.</p>
-
-            <div class="dlv__more">
-              <p class="dlv__desc">
-                Deliver instructor-led virtual learning from anywhere in the world with the
-                same engagement and practical outcomes as face-to-face sessions.
-              </p>
-              <ul class="dlv__list">
-                <li>Live Interactive Sessions</li>
-                <li>Global Participant Access</li>
-                <li>Flexible Scheduling</li>
-              </ul>
-              <a class="dlv__btn" href="training-formats.html">
-                Learn more
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 9h11m0 0-4-4m4 4-4 4"/>
-                </svg>
-              </a>
-            </div>
+            <p class="fmt3__lead">Instructor-led over video, same content, no travel.</p>
+            <p class="fmt3__desc">Deliver instructor-led virtual learning from anywhere in the world with the same engagement and practical outcomes as face-to-face sessions.</p>
+            <ul class="fmt3__list">
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Live Interactive Sessions</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Global Participant Access</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Flexible Scheduling</span></li>
+            </ul>
+            <a class="fmt3__btn" href="training-formats.html">Learn more <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11m0 0-4-4m4 4-4 4"/></svg></a>
           </div>
         </article>
-
-        <!-- ONSITE -->
-        <article class="dlv__panel dlv__panel--onsite">
-          <span class="dlv__art" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <rect x="10" y="8" width="44" height="26" rx="2"/>
-              <path d="M16 14h20M16 20h14"/>
-              <circle cx="14" cy="44" r="4"/><circle cx="28" cy="44" r="4"/>
-              <circle cx="42" cy="44" r="4"/><circle cx="56" cy="44" r="4"/>
-              <path d="M6 58a8 8 0 0 1 16 0M20 58a8 8 0 0 1 16 0M34 58a8 8 0 0 1 16 0"/>
-            </svg>
-          </span>
-          <span class="dlv__spot" aria-hidden="true"></span>
-
-          <div class="dlv__inner">
-            <span class="dlv__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        <article class="fmt3__card fmt3__card--onsite reveal" style="transition-delay:0.08s">
+          <div class="fmt3__media">
+            <img src="assets/img/upcoming-feature-sm.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+            <span class="fmt3__kicker">In-person</span>
+          </div>
+          <div class="fmt3__body">
+            <span class="fmt3__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                    stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3.5" width="18" height="11" rx="1.8"/>
                 <path d="M7 8h7"/>
                 <circle cx="7.5" cy="18.5" r="2"/><circle cx="16.5" cy="18.5" r="2"/>
                 <path d="M3.2 22a4.4 4.4 0 0 1 8.6 0M12.2 22a4.4 4.4 0 0 1 8.6 0"/>
-              </svg>
-            </span>
-
-            <span class="dlv__kicker">In-person</span>
+              </svg></span>
             <h3>Onsite</h3>
-            <p class="dlv__lead">Classroom delivery at a regional training venue.</p>
-
-            <div class="dlv__more">
-              <p class="dlv__desc">
-                Join professionally organised classroom programmes designed to encourage
-                collaboration, networking and hands-on learning.
-              </p>
-              <ul class="dlv__list">
-                <li>Premium Learning Environment</li>
-                <li>Networking Opportunities</li>
-                <li>Interactive Workshops</li>
-              </ul>
-              <a class="dlv__btn" href="training-formats.html">
-                Learn more
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 9h11m0 0-4-4m4 4-4 4"/>
-                </svg>
-              </a>
-            </div>
+            <p class="fmt3__lead">Classroom delivery at a regional training venue.</p>
+            <p class="fmt3__desc">Join professionally organised classroom programmes designed to encourage collaboration, networking and hands-on learning.</p>
+            <ul class="fmt3__list">
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Premium Learning Environment</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Networking Opportunities</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Interactive Workshops</span></li>
+            </ul>
+            <a class="fmt3__btn" href="training-formats.html">Learn more <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11m0 0-4-4m4 4-4 4"/></svg></a>
           </div>
         </article>
-
-        <!-- AT YOUR PREMISES -->
-        <article class="dlv__panel dlv__panel--premises">
-          <span class="dlv__art" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 58V22l16-12 16 12v36"/>
-              <path d="M38 58V30h20v28M44 38h8M44 46h8"/>
-              <path d="M14 30h8M14 40h8M14 50h8"/>
-              <path d="M2 58h60"/>
-            </svg>
-          </span>
-          <span class="dlv__spot" aria-hidden="true"></span>
-
-          <div class="dlv__inner">
-            <span class="dlv__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        <article class="fmt3__card fmt3__card--premises reveal" style="transition-delay:0.16s">
+          <div class="fmt3__media">
+            <img src="assets/img/about.jpg" alt="" width="960" height="640" loading="lazy" decoding="async">
+            <span class="fmt3__kicker">In-house</span>
+          </div>
+          <div class="fmt3__body">
+            <span class="fmt3__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                    stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 21V9.5L10 4l7 5.5V21"/>
                 <path d="M17 21V12h4v9M2 21h20"/>
                 <path d="M7.5 12h5M7.5 16.5h5"/>
-              </svg>
-            </span>
-
-            <span class="dlv__kicker">In-house</span>
+              </svg></span>
             <h3>At Your Premises</h3>
-            <p class="dlv__lead">Delivered at your premises, tailored to your teams.</p>
-
-            <div class="dlv__more">
-              <p class="dlv__desc">
-                Bring ForumMinds directly to your organisation with customised programmes
-                delivered at your preferred location.
-              </p>
-              <ul class="dlv__list">
-                <li>Tailored for Your Teams</li>
-                <li>Minimal Operational Disruption</li>
-                <li>Organisation-Specific Learning</li>
-              </ul>
-              <a class="dlv__btn" href="training-formats.html">
-                Learn more
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 9h11m0 0-4-4m4 4-4 4"/>
-                </svg>
-              </a>
-            </div>
+            <p class="fmt3__lead">Delivered at your premises, tailored to your teams.</p>
+            <p class="fmt3__desc">Bring ForumMinds directly to your organisation with customised programmes delivered at your preferred location.</p>
+            <ul class="fmt3__list">
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Tailored for Your Teams</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Minimal Operational Disruption</span></li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 7"/></svg><span>Organisation-Specific Learning</span></li>
+            </ul>
+            <a class="fmt3__btn" href="training-formats.html">Learn more <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11m0 0-4-4m4 4-4 4"/></svg></a>
           </div>
         </article>
-
       </div>
 
-      <p style="margin-top:2rem">
+      <p class="fmt3__compare">
         <a class="link-arw" href="training-formats.html">Compare the three formats <span class="arw" aria-hidden="true">&rarr;</span></a>
       </p>
     </div>
@@ -861,7 +767,6 @@
 <script src="data/programmes.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/stats.js"></script>
-<script src="assets/js/delivery.js"></script>
 <script src="assets/js/journey.js"></script>
 <script src="assets/js/upcoming.js"></script>
 <script>
