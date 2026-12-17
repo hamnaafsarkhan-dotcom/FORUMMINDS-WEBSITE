@@ -178,9 +178,9 @@ const PROGRAMMES = [
   },
   {
     /* 2027 edition, from Hamna's brochure (event code FM-PV-23), added
-       9 Dec 2026. Same page and slug as the earlier online run. The trainer
-       is deliberately kept confidential at Hamna's request: do not add the
-       trainer's name, photo, bio or company unless Hamna asks. */
+       9 Dec 2026. Same page and slug as the earlier online run. The trainer's
+       name and photo are kept confidential at Hamna's request (confirmed
+       17 Dec 2026); the page shows his anonymous profile from the brochure. */
     slug: "piping-vibration",
     title: "Process Piping Vibration & Fatigue Management",
     category: ["engineering-tech", "oil-gas"],
