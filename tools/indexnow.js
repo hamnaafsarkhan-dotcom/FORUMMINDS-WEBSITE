@@ -12,7 +12,6 @@
    Needs network access to api.indexnow.org. */
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 
 const HOST = 'forumminds.com';
 const KEY = '0a5b43574f9f18757ef9dc00796717c6';
@@ -26,14 +25,19 @@ if (!urls.length) {
 if (!fs.existsSync(path.join(root, KEY + '.txt'))) { console.error('Key file ' + KEY + '.txt is missing.'); process.exit(1); }
 
 const body = JSON.stringify({ host: HOST, key: KEY, keyLocation: 'https://' + HOST + '/' + KEY + '.txt', urlList: urls });
-const req = https.request({ hostname: 'api.indexnow.org', path: '/indexnow', method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(body) } }, res => {
-  let out = ''; res.on('data', d => out += d);
-  res.on('end', () => {
-    // 200 = accepted, 202 = accepted, key check pending. Anything else is a problem.
-    console.log('IndexNow answered ' + res.statusCode + ' for ' + urls.length + ' address(es). ' + (res.statusCode === 200 || res.statusCode === 202 ? 'OK.' : out));
-    process.exit(res.statusCode === 200 || res.statusCode === 202 ? 0 : 1);
-  });
-});
-req.on('error', e => { console.error('Could not reach api.indexnow.org: ' + e.message); process.exit(1); });
-req.end(body);
+// curl, not Node's https module: in cloud sessions only curl goes through the network proxy.
+const { execFileSync } = require('child_process');
+const os = require('os');
+const tmp = path.join(os.tmpdir(), 'indexnow-' + process.pid + '.json');
+fs.writeFileSync(tmp, body);
+let code = '000';
+try {
+  code = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', '-X', 'POST',
+    '-H', 'Content-Type: application/json; charset=utf-8', '--data-binary', '@' + tmp,
+    'https://api.indexnow.org/indexnow']).toString().trim();
+} catch (e) { console.error('Could not reach api.indexnow.org: ' + e.message); }
+fs.unlinkSync(tmp);
+// 200 = accepted, 202 = accepted while the key file is being checked. Anything else is a problem.
+const ok = code === '200' || code === '202';
+console.log('IndexNow answered ' + code + ' for ' + urls.length + ' address(es). ' + (ok ? 'OK.' : 'Not accepted.'));
+process.exit(ok ? 0 : 1);
