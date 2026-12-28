@@ -893,7 +893,7 @@ li { margin-bottom: 0.4em; }
    open so the photograph reads as a photograph.
 
    The eyebrow is kept to two items so it ends before the trainer's face; a
-   third one used to run straight across it. The headline is held to 40rem
+   third one used to run straight across it. The headline is held to 10em
    separately. */
 .hero__content { max-width: 52rem; }
 
@@ -910,21 +910,20 @@ li { margin-bottom: 0.4em; }
 
 .hero__title {
   font-family: var(--hero-serif);
-  /* 36 → 52. Capped at 52 so "Wherever Your Team Works" stays on one line
-     and ends before the trainer's face. */
+  /* 36 → 52, then 60 on wide screens (below). The 10em limit breaks it into
+     three short lines, so no word runs onto the trainer's white jacket. */
   font-size: clamp(2.25rem, 10vw, 3.25rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--white);
-  max-width: 40rem;
+  max-width: 10em;
   margin: 0 0 1.5rem;
   text-wrap: balance;
 }
 .hero__line { display: block; }
-/* Narrower desktops: a smaller headline keeps the last word off the jacket. */
-@media (min-width: 901px) and (max-width: 1200px) {
-  .hero__title { font-size: 2.75rem; }
+@media (min-width: 1201px) {
+  .hero__title { font-size: 3.75rem; }
 }
 
 .hero__lede {
