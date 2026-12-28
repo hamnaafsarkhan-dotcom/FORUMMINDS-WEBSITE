@@ -910,7 +910,7 @@ li { margin-bottom: 0.4em; }
 
 .hero__title {
   font-family: var(--hero-serif);
-  /* 36 → 52. Capped at 52 so "for Teams Across the Gulf" stays on one line
+  /* 36 → 52. Capped at 52 so "Wherever Your Team Works" stays on one line
      and ends before the trainer's face. */
   font-size: clamp(2.25rem, 10vw, 3.25rem);
   font-weight: 600;
