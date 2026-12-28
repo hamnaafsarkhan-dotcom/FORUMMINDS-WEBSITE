@@ -76,7 +76,7 @@ assets/
                                      — nothing else in the file hardcodes a colour. See §4.
                                      Section 18 is the whole training schedule, prefixed .ts.
   img/                              about.jpg, formats.jpg (page-head photos)
-    hero-home.jpg  hero-home-sm.jpg     The homepage hero photograph, at 1672px and 900px.
+    hero-home.jpg  hero-home-sm.jpg     The homepage hero photograph (Pexels 8353803), 2000px (cropped) and 1000px (full).
                                      Re-exported from the old 1.4MB PNG at 96KB / 40KB. CSS
                                      serves the small one by default and the large one above
                                      40rem — see the comment on .hero::before in main.css.

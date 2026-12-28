@@ -828,19 +828,23 @@ li { margin-bottom: 0.4em; }
 
    TO CHANGE THE PHOTO edit the url() below. Wants to be 2000px+ and
    landscape, with its subject RIGHT of centre — the copy occupies the left.
-   Export it as JPEG, not PNG: this is a photograph, and the PNG this
-   replaced was 1.4MB for the same 1672px of pixels the 96KB JPEG carries.
+   Export it as JPEG, not PNG.
+
+   Current photo: Pexels 8353803, chosen by the owner 2026-12-28.
+   https://www.pexels.com/photo/woman-presenting-at-the-office-8353803/
+   hero-home.jpg is cropped on the right so the trainer sits clear of the
+   headline; hero-home-sm.jpg is the full frame, for phones.
    --------------------------------------------------------------------- */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
   pointer-events: none;
-  /* Phones get the 900px copy (40KB); everything else gets 1672px (96KB).
+  /* Phones get the 1000px copy; everything else gets the 2000px one.
      A background-image cannot use srcset, so the switch is a media query.
      The SMALL file is the base rule and the large one is the upgrade — done
      the other way round, phones would download both files. */
   background-image: url("../img/hero-home-sm.jpg");
   background-size: cover;
-  background-position: 64% center;
+  background-position: 58% 30%;
 }
 @media (min-width: 40rem) {
   .hero::before { background-image: url("../img/hero-home.jpg"); }
@@ -852,20 +856,34 @@ li { margin-bottom: 0.4em; }
    kept the text safe but dulled the photograph.)
 
    The copy ends at about 50% of the width on a 1440px screen, so the layer
-   holds its strength to 40% and only then falls away. If you lighten the left
+   holds its strength to 42% and only then falls away. If you lighten the left
    end, re-check the paragraph against the photo: it needs 4.5:1. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0;
   pointer-events: none;
   background:
     linear-gradient(90deg,
-      rgba(8, 27, 51, 0.86) 0%,
-      rgba(8, 27, 51, 0.79) 40%,
-      rgba(8, 27, 51, 0.30) 62%,
-      rgba(8, 27, 51, 0.10) 100%),
+      rgba(8, 27, 51, 0.88) 0%,
+      rgba(8, 27, 51, 0.82) 42%,
+      rgba(8, 27, 51, 0.30) 66%,
+      rgba(8, 27, 51, 0.08) 100%),
     linear-gradient(180deg,
       rgba(8, 27, 51, 0.00) 62%,
       rgba(8, 27, 51, 0.38) 100%);
+}
+
+/* Small laptops and landscape tablets: the copy reaches further across, so
+   the picture starts 24% in, which moves the trainer clear of it. The layer
+   is solid navy up to that edge, so no seam shows. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero::before { left: 24%; }
+  .hero::after {
+    background: linear-gradient(90deg,
+      rgba(8, 27, 51, 1.00) 24.5%,
+      rgba(8, 27, 51, 0.86) 54%,
+      rgba(8, 27, 51, 0.30) 70%,
+      rgba(8, 27, 51, 0.08) 100%);
+  }
 }
 
 .hero__inner { width: 100%; padding-block: clamp(3.5rem, 9vh, 6rem); }
@@ -4530,14 +4548,14 @@ a.lw__card { cursor: pointer; }
   .hero { --hero-photo: clamp(17rem, 54svh, 42rem); align-items: flex-end; }
   .hero::before {
     bottom: auto; height: var(--hero-photo);
-    background-position: 70% top;
+    background-position: 58% 30%;
   }
   .hero::after {
     bottom: auto; height: calc(var(--hero-photo) + 1px);
     background: linear-gradient(180deg,
       rgba(8, 27, 51, 0.10) 0%,
       rgba(8, 27, 51, 0.10) 45%,
-      rgba(8, 27, 51, 0.80) 80%,
+      rgba(8, 27, 51, 0.88) 76%,
       rgba(8, 27, 51, 1.00) 100%);
   }
   .hero__inner {
