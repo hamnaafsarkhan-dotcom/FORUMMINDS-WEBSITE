@@ -910,13 +910,21 @@ li { margin-bottom: 0.4em; }
 
 .hero__title {
   font-family: var(--hero-serif);
-  font-size: clamp(2.75rem, 1.6rem + 3.4vw, 4.5rem);    /* 44 → 72 */
+  /* 36 → 52. Capped at 52 so "for Teams Across the Gulf" stays on one line
+     and ends before the trainer's face. */
+  font-size: clamp(2.25rem, 10vw, 3.25rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--white);
   max-width: 40rem;
   margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+.hero__line { display: block; }
+/* Narrower desktops: a smaller headline keeps the last word off the jacket. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero__title { font-size: 2.75rem; }
 }
 
 .hero__lede {
@@ -926,6 +934,7 @@ li { margin-bottom: 0.4em; }
   color: rgba(255, 255, 255, 0.88);
   max-width: 600px;
   margin: 0 0 2.5rem;
+  text-wrap: balance;
 }
 
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
