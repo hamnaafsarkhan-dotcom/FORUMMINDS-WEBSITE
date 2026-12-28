@@ -846,29 +846,26 @@ li { margin-bottom: 0.4em; }
   .hero::before { background-image: url("../img/hero-home.jpg"); }
 }
 
-/* Scrim. A flat 62% navy, per the brief, plus a soft left-weighted lift that
-   takes it to roughly 78% under the copy and leaves it at 62% out where the
-   picture is doing the work.
+/* Scrim. Dark on the left where the copy sits, clearing to almost nothing on
+   the right so the trainer and the screen show at close to full brightness.
+   (Until 2026-12-28 this was a flat 62% navy over the whole picture, which
+   kept the text safe but dulled the photograph.)
 
-   A single flat value cannot serve both ends: at 62% everywhere the 20px
-   paragraph sits at about 3.9:1 over the lighter parts of the image, and
-   raising the flat layer far enough to fix that drains the photograph. The
-   gradient spends the extra darkness only where the text actually is. */
+   The copy ends at about 50% of the width on a 1440px screen, so the layer
+   holds its strength to 40% and only then falls away. If you lighten the left
+   end, re-check the paragraph against the photo: it needs 4.5:1. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0;
   pointer-events: none;
   background:
     linear-gradient(90deg,
-      rgba(8, 27, 51, 0.44) 0%,
-      rgba(8, 27, 51, 0.30) 34%,
-      rgba(8, 27, 51, 0.08) 62%,
-      rgba(8, 27, 51, 0.00) 100%),
+      rgba(8, 27, 51, 0.86) 0%,
+      rgba(8, 27, 51, 0.79) 40%,
+      rgba(8, 27, 51, 0.30) 62%,
+      rgba(8, 27, 51, 0.10) 100%),
     linear-gradient(180deg,
-      rgba(8, 27, 51, 0.22) 0%,
-      rgba(8, 27, 51, 0.00) 26%,
       rgba(8, 27, 51, 0.00) 62%,
-      rgba(8, 27, 51, 0.38) 100%),
-    rgba(8, 27, 51, 0.62);
+      rgba(8, 27, 51, 0.38) 100%);
 }
 
 .hero__inner { width: 100%; padding-block: clamp(3.5rem, 9vh, 6rem); }
@@ -877,10 +874,9 @@ li { margin-bottom: 0.4em; }
    the viewport edge; the max-width is what keeps the right side of the frame
    open so the photograph reads as a photograph.
 
-   52rem is set by the eyebrow, not the headline. That string is 63 characters
-   of uppercase at 3px tracking — a narrower column drops "CONFERENCES" onto a
-   line of its own, which looks like a mistake. The headline is held back to
-   40rem separately so the column widening does not also stretch it. */
+   The eyebrow is kept to two items so it ends before the trainer's face; a
+   third one used to run straight across it. The headline is held to 40rem
+   separately. */
 .hero__content { max-width: 52rem; }
 
 .hero__eyebrow {
@@ -4527,19 +4523,26 @@ a.lw__card { cursor: pointer; }
 }
 
 @media (max-width: 900px) {
-  /* On a narrow screen the text runs the full width, so a left-to-right
-     scrim no longer protects it — the photo sits directly under the whole
-     headline. The horizontal layer flattens out and the vertical one takes
-     over. It stops at roughly 0.80 rather than the 0.94 an inner page uses:
-     the brief asks for the photograph to stay impactful at every size, and
-     at 0.94 it may as well not be loaded. */
+  /* On a narrow screen the text runs the full width, so it cannot sit beside
+     the trainer. The picture and the copy are stacked instead: the photograph
+     fills the top of the hero, fades into the navy, and the copy sits below
+     the face. --hero-photo is the height of the picture. */
+  .hero { --hero-photo: clamp(17rem, 54svh, 42rem); align-items: flex-end; }
+  .hero::before {
+    bottom: auto; height: var(--hero-photo);
+    background-position: 70% top;
+  }
   .hero::after {
-    background:
-      linear-gradient(180deg,
-        rgba(8, 27, 51, 0.30) 0%,
-        rgba(8, 27, 51, 0.10) 32%,
-        rgba(8, 27, 51, 0.44) 100%),
-      rgba(8, 27, 51, 0.66);
+    bottom: auto; height: calc(var(--hero-photo) + 1px);
+    background: linear-gradient(180deg,
+      rgba(8, 27, 51, 0.10) 0%,
+      rgba(8, 27, 51, 0.10) 45%,
+      rgba(8, 27, 51, 0.80) 80%,
+      rgba(8, 27, 51, 1.00) 100%);
+  }
+  .hero__inner {
+    padding-top: calc(var(--hero-photo) - 4.5rem);
+    padding-bottom: 2.5rem;
   }
   .hero__content { max-width: 34rem; }
 
@@ -4700,7 +4703,12 @@ a.lw__card { cursor: pointer; }
      pair reads as an accident. */
   .hero__actions { flex-direction: column; align-items: stretch; }
   .hero__actions .btn { justify-content: center; }
-  .hero__eyebrow { letter-spacing: 2px; }
+  /* Shorter picture on a phone so both buttons stay on the first screen, and
+     an eyebrow sized to hold one line at 360px and up. */
+  .hero { --hero-photo: clamp(14rem, 40svh, 24rem); }
+  .hero__inner { padding-top: calc(var(--hero-photo) - 3.5rem); padding-bottom: 1.75rem; }
+  .hero__eyebrow { font-size: clamp(0.6875rem, 3.1vw, 0.875rem); letter-spacing: 1px; margin-bottom: 1rem; }
+  .hero__lede { margin-bottom: 1.75rem; }
 
   /* Featured photo drops below the copy; a 40% column is too narrow to read
      as a photograph at this width. */
